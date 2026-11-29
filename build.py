@@ -315,7 +315,7 @@ F_EMAIL, F_POD, F_REEL, F_EXPL, F_INFO, F_CAR = (
     "Email", "Podcast", "Reel", "Explainer video", "Infographic", "Carousel")
 
 # What a reader can count on, per format (app media ladder, 2026-11-08): the Email goes out with
-# every issue; the Podcast (two AI voices, else one AI voice reading), the Reel and the Infographic
+# every issue; the Podcast (one AI voice, about a minute, the same audio as the Reel), the Reel and the Infographic
 # are attempted for every issue but can be left off (no public story in the issue, or not right);
 # the Carousel was switched on 2026-11-08 with no track record yet, and the Explainer video has no
 # fallback when the shared allowance runs out. Never "every issue" for anything but the Email.
@@ -326,7 +326,7 @@ FORMAT_STRIP = f'''<div class="fmt-strip" role="list" aria-label="One issue in f
     <div class="fmt-txt"><b>{F_EMAIL}</b><p>What changed and what it means, in two minutes.</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media audio"><img class="wave" src="{M}issue-audio-wave.png" width="780" height="352" loading="lazy" alt="The sound wave of the audio clip below.">
     <audio controls preload="none" src="{M}issue-audio.m4a" aria-label="The first 16 seconds of the issue's Podcast"></audio></div>
-    <div class="fmt-txt"><b>{F_POD}</b><p>Two AI voices talk the issue through, or one AI voice reads it.</p><p class="fmt-date">The first 16 seconds</p></div></div>
+    <div class="fmt-txt"><b>{F_POD}</b><p>One AI voice reads you the issue in about a minute.</p><p class="fmt-date">The first 16 seconds</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="{M}issue-infographic.jpg"><img src="{M}issue-infographic.jpg" width="1080" height="1350" loading="lazy" alt="An Infographic of a whole issue: the headline, then one line on what each story means, with its source."></a></div>
     <div class="fmt-txt"><b>{F_INFO}</b><p>The whole issue on one image.</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media wide"><video controls preload="none" playsinline poster="{M}issue-explainer-poster.jpg" src="{M}issue-explainer.mp4" width="640" height="360" aria-label="The first 15 seconds of an Explainer video"></video></div>
@@ -542,7 +542,7 @@ FEATURES = f'''<section class="hero">
   <div class="wrap">
     <h1 class="long">Your readers learn|what changed in your field|from you,|in the form^they will take in.</h1>
     <div class="ledes2">
-      <p class="lede">Reach the people who never read a newsletter: a {F_POD} for the drive in, a {F_REEL} for their phone, and the {F_EMAIL} for everyone else.</p>
+      <p class="lede">Reach the people who never read a newsletter: a {F_POD} for the commute, a {F_REEL} for their phone, and the {F_EMAIL} for everyone else.</p>
       <p>{AI_LINE}</p>
     </div>
     <nav class="chips" aria-label="On this page"><a href="#samples">Sample issues</a><a href="#formats">Every format</a><a href="#where">Where it goes</a><a href="#edit">Edit in place</a><a href="#compare">An honest comparison</a></nav>
@@ -558,7 +558,7 @@ FEATURES = f'''<section class="hero">
       <p>Whichever way a reader opens you, they get the same news, because every format comes from the same stories.</p></div>
     <div class="cards fmt-cards">
       <div class="card">{ICONS[F_EMAIL]}<h3>{F_EMAIL}</h3><p>What changed and what it means for them, with a link to every original story, in their inbox and on the web once you publish the issue. For the reader with no time, a short version: the one line that matters most and a button to the whole issue.</p></div>
-      <div class="card">{ICONS[F_POD]}<h3>{F_POD}</h3><p>Your news in their ears on the drive in: two AI voices talk the issue through, or one AI voice reads it.</p></div>
+      <div class="card">{ICONS[F_POD]}<h3>{F_POD}</h3><p>Your news in their ears on the commute: one AI voice, about a minute, the same audio as your short video.</p></div>
       <div class="card">{ICONS[F_REEL]}<h3>{F_REEL}</h3><p>A short vertical video with captions that keeps you on their phone, sized for Instagram Reels, TikTok and YouTube Shorts.</p></div>
       <div class="card">{ICONS[F_EXPL]}<h3>{F_EXPL}</h3><p>A few minutes on the issue's stories, narrated, with a drawing for each point.</p></div>
       <div class="card">{ICONS[F_INFO]}<h3>{F_INFO}</h3><p>The whole issue on one image, for the reader who will not read: the headline, then one line on what each story means.</p></div>
@@ -941,7 +941,7 @@ FAQ_ITEMS = [
         ("Is LongLens only for one kind of business?",
          "<p>No. LongLens works for any business whose readers need to know what is changing: an accountancy, a vet practice, a law firm, a recruiter, a consultancy, a school or a members' association. Geoff built it first for his own field, visual effects, and that is the example on this site. Yours follows the websites, forums and newsletters of your field.</p>"),
         (f"Is the {F_POD} voice AI?",
-         f"<p>Yes. Every {F_POD} is spoken by AI voices, never a person: two AI hosts talking the issue through, or one AI voice reading it.</p>"),
+         f"<p>Yes. Every {F_POD} is spoken by one AI voice, never a person: about a minute, the same audio as your short video.</p>"),
         ("What happens when a rule changes after I have written about it?",
          "<p>Your readers see it as one story, not a second surprise. A story that moves stays one story: LongLens watches for updates and reversals and links back to earlier coverage.</p>"),
         ("Can LongLens show my readers where their field is heading?",
@@ -1310,7 +1310,7 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
       <div class="card"><h3>Every line sounds like your firm,|and any claim is one click|from its original</h3><p>LongLens writes the first version with AI. Make it yours: change any line you like, and follow any story to its original. LongLens cannot promise that a draft is right, so your judgement is what your clients are reading.</p><p>Tell LongLens what you want the way you would tell a new junior: say it once in a reply to any update, and every update after follows it.</p></div>
       <div class="card"><h3>When a deadline moves,|clients see it in the same story,|not as a second surprise</h3><p>LongLens watches for updates and reversals and links back to earlier coverage, so a moved deadline reads as part of the story your clients already know.</p></div>
       <div class="card"><h3>Show clients^what keeps coming up,|so they know to ask you first</h3><p>After your first few updates, each one shows what keeps coming up across the last few weeks.</p></div>
-      <div class="card"><h3>Reach the client|who would rather listen than read</h3><p>Each update is an {F_EMAIL}, a {F_POD} for the client who listens on the drive in, a {F_REEL} for the one who lives on their phone, and an {F_EXPL} or an {F_INFO} for the one who wants it at a glance.</p></div>
+      <div class="card"><h3>Reach the client|who would rather listen than read</h3><p>Each update is an {F_EMAIL}, a {F_POD} for the client who listens on the commute, a {F_REEL} for the one who lives on their phone, and an {F_EXPL} or an {F_INFO} for the one who wants it at a glance.</p></div>
       <div class="card"><h3>Know what changed in two minutes,|before your day starts</h3><p>Each update takes about two minutes to read. Updates come to you weekdays at 07:00, or the days and time you choose.</p></div>
       <div class="card"><h3>Clients hear it from you,|and only you</h3><p>The update comes to you first. {CLIENT_LINE_FIRM} {SEND_SETUP} Or forward it from your own email.</p></div>
     </div>
