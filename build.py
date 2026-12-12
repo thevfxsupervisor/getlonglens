@@ -75,8 +75,18 @@ FIRST_ISSUE_MINUTES = 5
 # come from here, and check_output() refuses any "$n" on a page that is not one of these. The one
 # copy outside this file: assets/og-card.png shows the Solo price in pixels, so remake it when
 # PRICE_SOLO changes (and bump OG_VERSION so social sites fetch the new card).
-PRICE_FREE, PRICE_SOLO, PRICE_BUSINESS = 0, 19, 95
-CURRENCY = "USD"
+PRICE_FREE, PRICE_SOLO, PRICE_BUSINESS = 0, 19, 99
+CURRENCY = "USD"  # Free week and Solo
+# Business is sold in pounds, +VAT, first month free, as the content engine (Geoff 12 Dec 2026, card
+# lx03-newsletter-site-pricing: "Business = GBP 99 content engine, first month free; Solo stays $19").
+# Same terms as the approved UK accountants cold mail and sample pages (cold-batch2/FINAL-v3-2026-12-11.md).
+# Shown as a fixed "£99": PRICE_JS only localises "$n", so Business is never converted.
+BUSINESS_CURRENCY = "GBP"
+BUSINESS_PRICE = f"£{PRICE_BUSINESS}"
+BUSINESS_TERMS = f"{BUSINESS_PRICE} a month +VAT, first month free"
+BUSINESS_ENGINE = ("Each week, what changed in your field becomes your client newsletter, plus audio, a short "
+                   "video, slides and social posts, in your name and look, and every story links to its original. Nothing for your team to write, and you read each issue before it goes "
+                   "out.")
 FREE_DAYS = 7
 OFFER_LINE = f"Free for a week, then from ${PRICE_SOLO} a month"
 OG_VERSION = "2026-11-08"
@@ -117,6 +127,11 @@ CALL_MAIL = mailto(
     "LongLens: a free week for my business",
     "Who reads my newsletter (or should), and what should they hear from me first?\n\n\n"
     "My name:\nMy business:\n",
+)
+BUSINESS_MAIL = mailto(
+    "LongLens Business: my free month",
+    "I would like to start LongLens Business, first month free.\n\n"
+    "My name:\nMy business:\nMy website:\n",
 )
 
 
@@ -505,7 +520,7 @@ HOME = f'''<section class="hero skim-hero">
     <div class="cards">
       <div class="card price-card"><b class="kick">Free week</b><span class="amt">${PRICE_FREE}</span><p>A week of real issues, in every format, for you to judge.</p></div>
       <div class="card price-card lead"><b class="kick">Solo</b><span class="amt">${PRICE_SOLO} <small>a month</small></span><p>Your clients hear what changed from you every week, and LongLens does the sending.</p></div>
-      <div class="card price-card"><b class="kick">Business</b><span class="amt">${PRICE_BUSINESS} <small>a month</small></span><p>Set up live, side by side with us: we design your emails, pages and videos with you, so they look like your firm. Plus all your issues on one web page like a blog, your Slack or Discord, and RSS, so new people can follow you.</p></div>
+      <div class="card price-card"><b class="kick">Business</b><span class="amt">{BUSINESS_PRICE} <small>a month +VAT</small></span><p>{BUSINESS_ENGINE} We set it up with you, live, and the first month is free.</p></div>
     </div>
     <div class="after-cards"><a class="btn btn-b" href="/pricing/#plans">Compare the plans</a></div>
   </div>
@@ -752,7 +767,7 @@ def plan_table() -> str:
     body = "".join(f'<tr><th scope="row">{r}</th><td class="v" data-label="Solo">{a}</td>'
                    f'<td class="v" data-label="Business">{b}</td></tr>' for r, a, b in rows)
     return (f'<table class="ptable"><thead><tr><th scope="col"><span class="sr-only">What you get</span></th>'
-            f'<th scope="col" class="v lead">Solo ${PRICE_SOLO}</th><th scope="col" class="v">Business ${PRICE_BUSINESS}</th></tr></thead>'
+            f'<th scope="col" class="v lead">Solo ${PRICE_SOLO}</th><th scope="col" class="v">Business {BUSINESS_PRICE}</th></tr></thead>'
             f'<tbody>{body}</tbody></table>')
 
 
@@ -776,17 +791,18 @@ PRICING = f'''<section class="hero">
         <ul class="checks">{"".join(f"<li>{r}</li>" for r in SOLO_ROWS)}</ul>
         <a class="btn btn-a" href="/contact/">Start with a free week</a></div>
       <div class="plan"><h2>Business</h2>
-        <p class="plan-price">${PRICE_BUSINESS} <small>a month</small></p>
-        <p class="plan-outcome">Reach people beyond your own list.</p>
+        <p class="plan-price">{BUSINESS_PRICE} <small>a month +VAT</small></p>
+        <p class="plan-outcome">Your clients hear what changed from you every week, and remember who told them first. {BUSINESS_ENGINE}</p>
         <ul class="checks">
           <li><strong>Everything in Solo</strong></li>
           {"".join(f"<li>{r}</li>" for r in BUSINESS_ROWS)}
           <li class="plan-coming plain">{coming(BUSINESS_COMING)}</li>
         </ul>
-        <a class="btn btn-b" href="/contact/">Start with a free week</a></div>
+        <a class="btn btn-b" href="{html.escape(BUSINESS_MAIL)}">Start my free month</a>
+        <p class="plan-outcome" style="font-size:14px;color:var(--dim)">Opens an email to start your free month. We set it up with you, live.</p></div>
     </div>
     <div class="plan-notes"><p>{FORMAT_LADDER}</p>
-    <p>Prices in US dollars, after the free week, paid by invoice. {SEND_SETUP}</p></div>
+    <p>Solo is in US dollars, after the free week. Business is {BUSINESS_TERMS}. Both are paid by invoice. {SEND_SETUP}</p></div>
   </div>
 </section>
 
@@ -961,7 +977,7 @@ FAQ_ITEMS = [
     ]),
     ("Money and ownership", [
         ("What does LongLens cost?",
-         f"<p>Free for a week with no card, then from ${PRICE_SOLO} a month. Solo is ${PRICE_SOLO} a month and Business is ${PRICE_BUSINESS} a month, in US dollars, paid by invoice. <a href=\"/pricing/\">See what each plan includes</a>.</p>"),
+         f"<p>Solo is ${PRICE_SOLO} a month in US dollars, after a free week with no card. Business, the content engine, is {BUSINESS_TERMS}: {BUSINESS_ENGINE[0].lower() + BUSINESS_ENGINE[1:]} For an accounting firm, Business is the plan we recommend. Both are paid by invoice. <a href=\"/pricing/\">See what each plan includes</a>.</p>"),
         ("Is there a limit during the free week?",
          "<p>Yes: one newsletter, with as many websites as you like and up to 25 readers on your list.</p>"),
         ("Who owns what LongLens writes?",
@@ -1047,7 +1063,7 @@ RATE_REGIONS = {"GB": "GBP", "DK": "DKK", "CA": "CAD", "AU": "AUD", "NZ": "NZD",
                 "NO": "NOK", "SG": "SGD", **{r: "EUR" for r in "IE DE FR ES IT NL BE AT FI PT GR LU".split()}}
 RATE_LANGS = {"da": "DKK", "nl": "EUR", "de": "EUR", "fr": "EUR", "es": "EUR", "it": "EUR", "fi": "EUR",
               "sv": "SEK", "nb": "NOK", "nn": "NOK", "no": "NOK"}  # no region given
-RATE_NOTE = "Prices in your own currency are rounded, at " + RATES_DATE + " exchange rates. Invoices are in US dollars."
+RATE_NOTE = "Prices in your own currency are rounded, at " + RATES_DATE + " exchange rates. Solo is invoiced in US dollars."
 PRICE_JS = """<script>(function(){try{var R=%s,G=%s,L=%s,N=%s;
 var p=(navigator.language||"").replace(/_/g,"-").split("-"),r=p.slice(1).filter(function(x){return /^[a-z]{2}$/i.test(x)})[0],c=r?G[r.toUpperCase()]:L[p[0].toLowerCase()];
 if(!c||!R[c])return;var f=new Intl.NumberFormat("en-US",{style:"currency",currency:c,maximumFractionDigits:0});
@@ -1221,7 +1237,7 @@ TERMS = f'''<section class="hero">
     <h1>Your content stays yours.|Stop any time.</h1>
     <p class="lede">These terms cover LongLens, the newsletter service at getlonglens.com, run by {COMPANY}. They are short on purpose. Last updated {TERMS_UPDATED}.</p>
     <h2>Your first week|is free</h2>
-    <p>Starting costs nothing and needs no card. After your free week you pay only if you pick a paid plan; plans and prices are on the <a href="/pricing/">pricing page</a>, invoiced in US dollars. LongLens is new and still changing, so we may limit how many new newsletters start each day.</p>
+    <p>Starting costs nothing and needs no card. After your free week you pay only if you pick a paid plan; plans and prices are on the <a href="/pricing/">pricing page</a>, invoiced in the currency shown there. LongLens is new and still changing, so we may limit how many new newsletters start each day.</p>
     <h2>Your content|and your readers stay yours</h2>
     <p>Your topics, the websites you name, your readers' email addresses and the issues you send are yours. LongLens uses them to write and deliver your newsletter, as the <a href="/privacy/">privacy page</a> sets out, and for nothing else. We never sell your readers' addresses or add them to any list. Every story links to its original, and the original belongs to its publisher.</p>
     <h2>Your name,|your call</h2>
@@ -1258,7 +1274,15 @@ FA_SAMPLE = ("uk-accounting", "Client Update", "For the clients of an accounting
 FA_SAMPLE_DATE = "Tue 17 Nov 2026"
 FA_CTA = "Get your first client update free"
 
-FA_OFFER = f"{OFFER_LINE}, invoiced."
+# Accountants are offered Business, the content engine, on the same terms as the approved cold mail (Geoff 12 Dec 2026).
+FA_ENGINE = ("Each week, the tax and rule changes that affect your clients become your firm's client newsletter, "
+             "plus audio, a short video, slides and social posts, in your firm's name and look, and every story links to its original. Nothing for your team to write, and you read each "
+             "issue before it goes out.")
+FA_OFFER = f"Business, the content engine for your firm: {BUSINESS_TERMS}, invoiced."
+FA_PRICE_QA = ("What does it cost?",
+               f"<p>Business, the plan for accounting firms, is {BUSINESS_PRICE} a month +VAT, and the first month is free. "
+               f"{FA_ENGINE} We set it up with you, live. Paid by invoice, and you can stop whenever you like. "
+               f"<a href=\"{html.escape(BUSINESS_MAIL)}\">Start your free month</a> or <a href=\"/pricing/\">see what each plan includes</a>.</p>")
 FA_PASS = f"Every update comes to you first. Your first one is with you in about {FIRST_ISSUE_MINUTES} minutes."
 # Examples only: the value is the sources the accountant trusts. Do not name authorities that are not proven
 # to work as sources (SOURCE-TEST-authorities.md).
@@ -1273,6 +1297,7 @@ FA_FAQ = "".join(qa(q, a) for q, a in [
     ("Who is responsible for record keeping and professional rules?",
      "<p>Your firm is. You decide what your clients are told, and you keep the records your own professional rules require. When LongLens sends for you, it keeps the proof of who was added as a client and who stopped.</p>"),
     FA_CLIENT_DETAILS_QA,
+    FA_PRICE_QA,
 ])
 
 FOR_ACCOUNTANTS = f'''<section class="hero">
@@ -1283,7 +1308,7 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
     <div class="cta-row">
       <a class="btn btn-a" href="/contact/">{FA_CTA}</a>
     </div>
-    <p class="price-line">{FA_OFFER} <a href="/pricing/">See prices</a>.</p>
+    <p class="price-line">{FA_OFFER} {FA_ENGINE} <a href="{html.escape(BUSINESS_MAIL)}">Start your free month</a> or <a href="/pricing/">see prices</a>.</p>
     <p class="price-line">Every update carries your firm's name and only yours, never ours, and we match the look to your brand when you start.</p>
     <p class="price-line">{FA_PASS} <a href="/samples/{FA_SAMPLE[0]}/">Read a sample client update</a>.</p>
     </div>
@@ -1333,7 +1358,7 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
       <li><strong>Sign in with a link by email.</strong> No password to remember.</li>
       <li><strong>Read a week of updates</strong> before your clients see any, then keep going or stop.</li>
     </ul>
-    <p class="price-line">Prices in US dollars, after the free week, paid by invoice.</p>
+    <p class="price-line">Then Business is {BUSINESS_TERMS}, paid by invoice.</p>
   </div>
 </section>
 
@@ -1359,7 +1384,7 @@ PAGES = [
      f"Reach every client the way they take in news: one client newsletter as {F_EMAIL}, {F_POD}, {F_REEL}, {F_INFO}, {F_CAR} and {F_EXPL}.",
      FEATURES, "/features/", "every format, where issues go, editing on the page, changing it by reply, what LongLens does not do"),
     ("pricing", "Pricing", f"Client newsletter pricing: from ${PRICE_SOLO} a month | LongLens",
-     f"Free for a week. Then Solo at ${PRICE_SOLO} a month or Business at ${PRICE_BUSINESS} a month, invoiced, and what each includes today.",
+     f"Free for a week, then Solo at ${PRICE_SOLO} a month. Business, the content engine: {BUSINESS_TERMS}. What each includes today.",
      PRICING, "/pricing/", "Free week, Solo and Business, with a table of what each includes"),
     ("how-it-works", "How it works", "Your first client newsletter in minutes | LongLens",
      f"Your first client newsletter is with you in about {FIRST_ISSUE_MINUTES} minutes: name the websites you trust and your topics, then change any line before your clients read it.",
@@ -1368,7 +1393,7 @@ PAGES = [
      "Straight answers: how soon your clients hear from you, what reaches them and when, whether it sounds like you, price and ownership.",
      FAQ, "/faq/", "answers on control, client details, formats, price and ownership"),
     ("for-accountants", "For accountants", "Accountant client newsletter: first on new rules | LongLens",
-     f"Be the accountant clients hear from first: a client newsletter on each tax and rule change, under your firm's name. {OFFER_LINE}.",
+     f"Be the accountant clients hear from first: a client newsletter on each tax and rule change, under your firm's name. {BUSINESS_TERMS[0].upper() + BUSINESS_TERMS[1:]}.",
      FOR_ACCOUNTANTS, "", "LongLens as a client newsletter for accounting firms"),
     ("contact", "Start a free week", "Start your free week of client newsletters | LongLens",
      "Read what your clients would hear from you, free for a week: one short form, and your first issue is with you within minutes.",
@@ -1391,10 +1416,12 @@ PAGES = [
 # --------------------------------------------------------------------------------------------
 
 PLANS = (
-    ("Free week", PRICE_FREE, "A week of real issues, no card. One newsletter, as many websites as you like, up to 25 readers."),
-    ("Solo", PRICE_SOLO, ". ".join(SOLO_ROWS) + "."),
-    ("Business", PRICE_BUSINESS, "Everything in Solo. " + ". ".join(BUSINESS_ROWS) + "."),
+    ("Free week", PRICE_FREE, CURRENCY, "A week of real issues, no card. One newsletter, as many websites as you like, up to 25 readers."),
+    ("Solo", PRICE_SOLO, CURRENCY, ". ".join(SOLO_ROWS) + "."),
+    ("Business", PRICE_BUSINESS, BUSINESS_CURRENCY, "The content engine, plus VAT, first month free. " + BUSINESS_ENGINE
+     + " Everything in Solo. " + ". ".join(BUSINESS_ROWS) + "."),
 )
+SYMBOL = {"USD": "$", "GBP": "£"}
 
 
 def ld(graph: list) -> str:
@@ -1418,12 +1445,14 @@ WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "name": "LongLens", "url"
            "publisher": {"@id": ORG_ID}}
 
 
-def offer(name: str, price: int, desc: str) -> dict:
-    o = {"@type": "Offer", "name": name, "price": str(price), "priceCurrency": CURRENCY,
+def offer(name: str, price: int, cur: str, desc: str) -> dict:
+    o = {"@type": "Offer", "name": name, "price": str(price), "priceCurrency": cur,
          "description": desc, "url": SITE + "/pricing/"}
     if price:
         o["priceSpecification"] = {"@type": "UnitPriceSpecification", "price": str(price),
-                                   "priceCurrency": CURRENCY, "unitCode": "MON", "billingDuration": "P1M"}
+                                   "priceCurrency": cur, "unitCode": "MON", "billingDuration": "P1M"}
+        if cur == BUSINESS_CURRENCY:
+            o["priceSpecification"]["valueAddedTaxIncluded"] = False
     else:
         o["eligibleDuration"] = {"@type": "QuantitativeValue", "value": FREE_DAYS, "unitCode": "DAY"}
     return o
@@ -1554,7 +1583,7 @@ def llms_txt() -> str:
     optional = "\n".join(f"- [{label}]({url(slug)}): {about}" for slug, label, _t, _d, _b, _c, about in PAGES
                          if slug in ("sign-in", "privacy", "terms"))
     plans = "\n".join(
-        f"- {name}: ${price}" + ("" if not price else " a month") + f". {desc}" for name, price, desc in PLANS)
+        f"- {name}: {SYMBOL[cur]}{price}" + ("" if not price else " a month") + f". {desc}" for name, price, cur, desc in PLANS)
     return f"""# LongLens
 
 > LongLens (getlonglens.com) writes a newsletter for a business, under the business's own name. It finds what changed in the business's field and writes an issue that says what it means for the business's clients. The owner can change the words of any issue on the page before sending it, and every issue comes to the owner first. {FORMAT_LADDER} {OFFER_LINE}.
@@ -1567,7 +1596,7 @@ How it differs from a feed in an email: LongLens judges each story against what 
 
 How owners change it: hit Reply on any issue and write what you want in plain words, such as "shorter" or "more on the new rules". LongLens answers in the same email thread with what it understood, and the next issue follows it. Reply UNDO to take a change back. Owners can also click any line of an issue and type.
 
-Prices, in US dollars, paid by invoice. {OFFER_LINE}.
+Prices, paid by invoice. {OFFER_LINE}. Solo is in US dollars; Business is {BUSINESS_TERMS}.
 {plans}
 
 How to start: fill in the form at {SITE}/contact/ with the websites or feeds to follow (optional), the topics to follow, and an email address. The first issue arrives by email in about {FIRST_ISSUE_MINUTES} minutes. After that, issues arrive on weekdays at 07:00 local time, or on the days and time the owner picks. Every issue ends with a Stop button.
@@ -1656,7 +1685,9 @@ def refuse(*why) -> None:
 def check_output(pages: list[tuple[str, str]]) -> None:
     """Refuse to finish a build that breaks the one price source, the house words, the title and
     description lengths, or the JSON-LD (every block must parse)."""
-    prices = {str(p) for _, p, _ in PLANS}
+    # Per currency: a "$n" must be a US-dollar plan price and a "£n" a pound plan price, so neither
+    # the old $95 nor a "$99" can slip onto a page.
+    prices = {s: {str(p) for _, p, c, _ in PLANS if SYMBOL[c] == s} for s in SYMBOL.values()}
     texts = []
     for slug, doc in pages:
         title = re.search(r"<title>(.*?)</title>", doc).group(1)
@@ -1677,7 +1708,8 @@ def check_output(pages: list[tuple[str, str]]) -> None:
         texts.append((slug, " ".join([visible, title, desc, alts] + ld_text)))
     texts.append(("llms.txt", llms_txt()))
     for slug, text in texts:
-        bad = sorted({p for p in re.findall(r"\$(\d+)", text)} - prices)
+        bad = sorted({s + p for s in prices for p in re.findall(re.escape(s) + r"(\d+)", text)
+                      if p not in prices[s]})
         if bad:
             refuse("price not from the one price source", slug, bad)
         for hit in BANNED.finditer(text):
