@@ -85,7 +85,7 @@ BUSINESS_CURRENCY = "GBP"
 BUSINESS_PRICE = f"£{PRICE_BUSINESS}"
 BUSINESS_TERMS = f"{BUSINESS_PRICE} a month +VAT, first month free"
 BUSINESS_ENGINE = ("Each week, what changed in your field becomes your client newsletter, plus audio, a short "
-                   "video, slides and social posts, in your name and look, and every story links to its original. Nothing for your team to write, and you read each issue before it goes "
+                   "video, slides and social posts, in your name and look, and every story links to its original. We send it to your clients and post each issue to your own web page. Nothing for your team to write, and you read each issue before it goes "
                    "out.")
 FREE_DAYS = 7
 OFFER_LINE = f"Free for a week, then from ${PRICE_SOLO} a month"
@@ -519,7 +519,7 @@ HOME = f'''<section class="hero skim-hero">
       <p>No card and no call to start. Your first issue is with you in about {FIRST_ISSUE_MINUTES} minutes.</p></div>
     <div class="cards">
       <div class="card price-card"><b class="kick">Free week</b><span class="amt">${PRICE_FREE}</span><p>A week of real issues, in every format, for you to judge.</p></div>
-      <div class="card price-card lead"><b class="kick">Solo</b><span class="amt">${PRICE_SOLO} <small>a month</small></span><p>Your clients hear what changed from you every week, and LongLens does the sending.</p></div>
+      <div class="card price-card lead"><b class="kick">Solo</b><span class="amt">${PRICE_SOLO} <small>a month</small></span><p>Know what changed in your field before your clients ask. Read it, listen to it, watch it or flip through the slides. Yours alone: nothing is sent to a list or posted to a blog.</p></div>
       <div class="card price-card"><b class="kick">Business</b><span class="amt">{BUSINESS_PRICE} <small>a month +VAT</small></span><p>{BUSINESS_ENGINE} We set it up with you, live, and the first month is free.</p></div>
     </div>
     <div class="after-cards"><a class="btn btn-b" href="/pricing/#plans">Compare the plans</a></div>
@@ -590,7 +590,7 @@ FEATURES = f'''<section class="hero">
     <div class="where">
       <div class="card"><h3>Where they can follow you now</h3><ul class="checks rows">
         <li><strong>In your own inbox first</strong>, with every format on its page in your account.</li>
-        <li><strong>In your clients' inboxes</strong>: {CLIENT_LINE} {SEND_SETUP} Or forward it from your own email.</li>
+        <li><strong>In your clients' inboxes</strong> (Business): {CLIENT_LINE} {SEND_SETUP} Or forward it from your own email.</li>
         <li><strong>On the web</strong>: each issue you publish gets a page of its own that anyone can open from a link, with no sign-in.</li>
         <li><strong>On one web page of all your issues, like a blog</strong> (Business), with every format of each issue. Geoff sets it up with you. <a href="{DAILY}">See an example</a>.</li>
         <li><strong>In a Slack or Discord channel</strong> (Business): a short post with a link to each issue you publish.</li>
@@ -745,11 +745,12 @@ FEATURES = f'''<section class="hero">
 SOLO_ROWS = ("A newsletter every day or every week",
              f"Every format: {F_EMAIL}, {F_POD}, {F_REEL}, {F_INFO}, {F_CAR}, {F_EXPL}",
              "Your name, logo and colours, never ours",
-             "Sent to your existing clients for you, with a one-click opt-out")
+             "For you alone: nothing is sent to a list, and nothing is posted to a blog or social media")
 # Slack, Discord and the RSS feed are listed under Business only (Geoff 2026-11-08). The app has no
 # plan gate on them, so any owner can still set them up; the site just does not sell them on Solo,
 # and no page may say they come with every plan.
-BUSINESS_ROWS = ("Set up live, side by side with us: your emails, pages and videos designed with you, so they look like your firm",
+BUSINESS_ROWS = ("Sent to your clients for you, with a one-click opt-out",
+                 "Set up live, side by side with us: your emails, pages and videos designed with you, so they look like your firm",
                  "All your issues on one web page, like a blog",
                  "Each issue posted to your Slack or Discord channel, and an RSS feed")
 # Edit or reply: on every plan, so the table ticks it for both (BREAK S3); same words as the Free week card.
@@ -787,7 +788,7 @@ PRICING = f'''<section class="hero">
         <a class="btn btn-b" href="/contact/">Start my free week</a></div>
       <div class="plan lead"><h2>Solo</h2>
         <p class="plan-price">${PRICE_SOLO} <small>a month</small></p>
-        <p class="plan-outcome">Keep your clients hearing from you, every week.</p>
+        <p class="plan-outcome">Know what changed in your field before your clients ask. Yours alone: nothing is sent or posted for you.</p>
         <ul class="checks">{"".join(f"<li>{r}</li>" for r in SOLO_ROWS)}</ul>
         <a class="btn btn-a" href="/contact/">Start with a free week</a></div>
       <div class="plan"><h2>Business</h2>
@@ -922,7 +923,7 @@ FAQ_ITEMS = [
     ("Getting started", [
         ("What is LongLens?", f"<p>{DEFINITION}</p>"),
         ("How soon can my clients start hearing from me?",
-         f"<p>Your first issue is with you in about {FIRST_ISSUE_MINUTES} minutes, written from the websites and topics you gave. You read a week of real issues first, and you decide who else sees them, and when. Then {CLIENT_LINE[0].lower() + CLIENT_LINE[1:]} {SEND_SETUP}</p>"),
+         f"<p>Your first issue is with you in about {FIRST_ISSUE_MINUTES} minutes, written from the websites and topics you gave. You read a week of real issues first, and you decide who else sees them, and when. Then, on Business, {CLIENT_LINE[0].lower() + CLIENT_LINE[1:]} {SEND_SETUP} Solo is for you alone: it sends nothing to your clients.</p>"),
         ("Can I sign up on my own?",
          f"<p>Yes, from the form. <a href=\"/contact/\">Start your free week</a>. Your first issue arrives by email in about {FIRST_ISSUE_MINUTES} minutes. On a very busy day you get a start link instead: click it and answer three short questions.</p>"),
         ("How do I sign in?",
@@ -946,7 +947,7 @@ FAQ_ITEMS = [
     ]),
     ("Your clients' details", [
         ("Does LongLens need my client list?",
-         f"<p>Only if you want LongLens to send for you. {CLIENT_LINE} Each letter to a client also shows your business name and postal address. {SEND_SETUP} Or keep your list where it is and forward each issue yourself.</p>"),
+         f"<p>Only on Business, and only if you want LongLens to send for you. {CLIENT_LINE} Each letter to a client also shows your business name and postal address. {SEND_SETUP} Or keep your list where it is and forward each issue yourself.</p>"),
         CLIENT_DETAILS_QA,
         ("Can LongLens follow news from my country?",
          "<p>Yes. LongLens follows the websites, feeds and forums you name, wherever they are: a tax authority's news page, an industry association, a regulator.</p>"),
@@ -977,7 +978,7 @@ FAQ_ITEMS = [
     ]),
     ("Money and ownership", [
         ("What does LongLens cost?",
-         f"<p>Solo is ${PRICE_SOLO} a month in US dollars, after a free week with no card. Business, the content engine, is {BUSINESS_TERMS}: {BUSINESS_ENGINE[0].lower() + BUSINESS_ENGINE[1:]} For an accounting firm, Business is the plan we recommend. Both are paid by invoice. <a href=\"/pricing/\">See what each plan includes</a>.</p>"),
+         f"<p>Solo is ${PRICE_SOLO} a month in US dollars, after a free week with no card. Solo is for you alone: every format to read, listen to, watch and flip through, with nothing sent to a list and nothing posted to a blog or social media. Business, the content engine, is {BUSINESS_TERMS}: {BUSINESS_ENGINE[0].lower() + BUSINESS_ENGINE[1:]} For an accounting firm, Business is the plan we recommend, because it sends to your clients and posts for you. Both are paid by invoice. <a href=\"/pricing/\">See what each plan includes</a>.</p>"),
         ("Is there a limit during the free week?",
          "<p>Yes: one newsletter, with as many websites as you like and up to 25 readers on your list.</p>"),
         ("Who owns what LongLens writes?",
@@ -1276,7 +1277,7 @@ FA_CTA = "Get your first client update free"
 
 # Accountants are offered Business, the content engine, on the same terms as the approved cold mail (Geoff 12 Dec 2026).
 FA_ENGINE = ("Each week, the tax and rule changes that affect your clients become your firm's client newsletter, "
-             "plus audio, a short video, slides and social posts, in your firm's name and look, and every story links to its original. Nothing for your team to write, and you read each "
+             "plus audio, a short video, slides and social posts, in your firm's name and look, and every story links to its original. We send it to your firm's clients and post each issue to your firm's own web page. Nothing for your team to write, and you read each "
              "issue before it goes out.")
 FA_OFFER = f"Business, the content engine for your firm: {BUSINESS_TERMS}, invoiced."
 FA_PRICE_QA = ("What does it cost?",
@@ -1344,7 +1345,7 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
       <div class="card"><h3>Show clients^what keeps coming up,|so they know to ask you first</h3><p>After your first few updates, each one shows what keeps coming up across the last few weeks.</p></div>
       <div class="card"><h3>Reach the client|who would rather listen than read</h3><p>Each update is an {F_EMAIL}, a {F_POD} for the client who listens on the drive in, a {F_REEL} for the one who lives on their phone, and an {F_EXPL} or an {F_INFO} for the one who wants it at a glance.</p></div>
       <div class="card"><h3>Know what changed in two minutes,|before your day starts</h3><p>Each update takes about two minutes to read. Updates come to you weekdays at 07:00, or the days and time you choose.</p></div>
-      <div class="card"><h3>Clients hear it from you,|and only you</h3><p>The update comes to you first. {CLIENT_LINE_FIRM} {SEND_SETUP} Or forward it from your own email.</p></div>
+      <div class="card"><h3>Clients hear it from you,|and only you</h3><p>The update comes to you first. On Business, {CLIENT_LINE_FIRM[0].lower() + CLIENT_LINE_FIRM[1:]} {SEND_SETUP} Or forward it from your own email.</p></div>
     </div>
   </div>
 </section>
@@ -1596,7 +1597,7 @@ How it differs from a feed in an email: LongLens judges each story against what 
 
 How owners change it: hit Reply on any issue and write what you want in plain words, such as "shorter" or "more on the new rules". LongLens answers in the same email thread with what it understood, and the next issue follows it. Reply UNDO to take a change back. Owners can also click any line of an issue and type.
 
-Prices, paid by invoice. {OFFER_LINE}. Solo is in US dollars; Business is {BUSINESS_TERMS}.
+Prices, paid by invoice. {OFFER_LINE}. Solo is in US dollars and is for the owner alone, with no sending to a list and no automatic posting to a blog or social media. Business is {BUSINESS_TERMS}, and sends to the owner's clients.
 {plans}
 
 How to start: fill in the form at {SITE}/contact/ with the websites or feeds to follow (optional), the topics to follow, and an email address. The first issue arrives by email in about {FIRST_ISSUE_MINUTES} minutes. After that, issues arrive on weekdays at 07:00 local time, or on the days and time the owner picks. Every issue ends with a Stop button.
