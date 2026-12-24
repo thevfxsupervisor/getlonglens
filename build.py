@@ -1268,6 +1268,8 @@ PRIVACY = f'''<section class="hero">
     <h2>When you start|a free week</h2>
     <p>The start form sends your email address, your topics and your websites to the LongLens app. LongLens uses them to make your account, write your issues and email them to you. Starting does not add you to any other list.</p>
     <p>To keep out bots, the start page runs Cloudflare Turnstile, a check by Cloudflare that reads signals from your browser before the form is sent. It sets no cookies on this site.</p>
+    <h2>When you start|Business</h2>
+    <p>The Business form sends your name, your business if you give it, your email address and your message to the LongLens app, and a copy goes to Geoffrey Hancock's mailbox. We use them to reply and to set up your account. An AI service reads the message once, to filter out sales pitches. The stored message is deleted after two years, or sooner if you ask.</p>
     <h2>When you write|to Geoff</h2>
     <p>An email to {EMAIL} goes to Geoffrey Hancock, who uses it only to reply to you. Writing does not add you to any list.</p>
     <h2>Once you use LongLens</h2>
