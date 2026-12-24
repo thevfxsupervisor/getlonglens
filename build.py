@@ -84,7 +84,9 @@ CURRENCY = "USD"  # Free week and Solo
 BUSINESS_CURRENCY = "GBP"
 BUSINESS_PRICE = f"£{PRICE_BUSINESS}"
 BUSINESS_TERMS = f"{BUSINESS_PRICE} a month +VAT, first month free"
-BUSINESS_ENGINE = ("Each week, what changed in your field becomes your client newsletter, plus audio, a short "
+# How often (24 Dec 2026): one answer on every page. Setup offers every weekday (the start) or once a week, and the
+# days can be changed later, on every plan.
+BUSINESS_ENGINE = ("What changed in your field becomes your client newsletter, every weekday or once a week, plus audio, a short "
                    "video, slides and social posts, in your name and look, and every story links to its original. We send it to your clients and post each issue to your own web page. Nothing for your team to write, and you read each issue before it goes "
                    "out.")
 FREE_DAYS = 7
@@ -128,11 +130,9 @@ CALL_MAIL = mailto(
     "Who reads my newsletter (or should), and what should they hear from me first?\n\n\n"
     "My name:\nMy business:\n",
 )
-BUSINESS_MAIL = mailto(
-    "LongLens Business: my free month",
-    "I would like to start LongLens Business, first month free.\n\n"
-    "My name:\nMy business:\nMy website:\n",
-)
+# Where every "start my free month" button goes (24 Dec 2026): a short form, because a mailto: link does
+# nothing for a person who reads mail in a browser.
+BUSINESS_HREF = "/contact/business/"
 
 
 OWN_LINE = "Every issue carries your name and only yours, never ours, and we match the look to your brand when you start."
@@ -276,7 +276,7 @@ def page(slug: str, title: str, description: str, body: str, current: str = "",
 # simply absent; the script shows it once the hero button (or the H1) has scrolled up out of view,
 # and hides it again while the start form, the closing call to action or the footer is on screen.
 # Over 760px the CSS never shows it. Not on the form page itself or the plain pages.
-MBAR_SKIP = {"contact", "sign-in", "privacy", "terms", "thanks", "contact/thanks-first-issue",
+MBAR_SKIP = {"contact", "contact/business", "contact/thanks-business", "sign-in", "privacy", "terms", "thanks", "contact/thanks-first-issue",
              "contact/thanks-personal", "404"}
 MBAR_JS = """<script>(function(){var b=document.getElementById("mbar");if(!b||!("IntersectionObserver"in window))return;
 var t=document.querySelector("main .hero .btn-a")||document.querySelector("main h1");if(!t)return;
@@ -299,15 +299,16 @@ def mobile_bar(slug: str, body: str) -> str:
 
 
 CTA_TEXT = "See what your clients would hear from you, free"
-HERO_OFFER = f"AI writes the first version, you make it yours, and it goes out from your name. {OFFER_LINE}."
+HERO_OFFER = (f"AI writes the first version, and you make it yours. Free for a week, then ${PRICE_SOLO} a month for yourself, "
+              f"or {BUSINESS_PRICE} a month +VAT for the plan that sends to your clients.")
 
 
-def close_cta(h2: str, text: str, cta: str = "") -> str:
+def close_cta(h2: str, text: str, cta: str = "", href: str = "/contact/") -> str:
     return f'''<section class="close">
   <div class="wrap"><div>
     <div><h2>{h2}</h2>
     <p class="k">{text}</p></div>
-    <div class="cta-row"><a class="btn btn-a btn-lg" href="/contact/">{cta or CTA_TEXT}</a></div>
+    <div class="cta-row"><a class="btn btn-a btn-lg" href="{href}">{cta or CTA_TEXT}</a></div>
   </div></div>
 </section>'''
 
@@ -336,20 +337,26 @@ F_EMAIL, F_POD, F_REEL, F_EXPL, F_INFO, F_CAR = (
 # fallback when the shared allowance runs out. Never "every issue" for anything but the Email.
 FORMAT_LADDER = (f"The {F_EMAIL}, {F_POD}, {F_REEL}, {F_INFO}, {F_CAR} and {F_EXPL} are all part of the issue.")
 
-FORMAT_STRIP = f'''<div class="fmt-strip" role="list" aria-label="One issue in five of its formats, real examples">
-  <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="https://thevfxsupervisor.com/daily/20/">{pic(M + "read-letter.png", 780, 1276, "A real issue of The VFX Supervisor Daily as it arrives by email", ' loading="lazy"')}</a></div>
+# The UK accounting sample (samples/uk-accounting/) is the front page's example since 24 Dec 2026: LongLens is for any
+# business (Geoff 4 Nov 2026), so the first thing a visitor sees is not about film.
+UK = "/assets/samples/uk-accounting"
+UK_ALT = "A sample client update for an accounting firm, as it arrives by email: tax interest rises to 8% on 24 November"
+FORMAT_STRIP = f'''<div class="fmt-strip six" role="list" aria-label="The six formats, one example of each">
+  <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="/samples/uk-accounting/">{pic(UK + "-top.png", 600, 900, UK_ALT, ' loading="lazy"')}</a></div>
     <div class="fmt-txt"><b>{F_EMAIL}</b><p>What changed and what it means, in two minutes.</p></div></div>
-  <div class="fmt-card" role="listitem"><div class="fmt-media audio"><img class="wave" src="{M}issue-audio-wave.png" width="780" height="352" loading="lazy" alt="The sound wave of the audio clip below.">
-    <audio controls preload="metadata" src="{M}issue-audio.m4a" aria-label="The first 16 seconds of the issue's Podcast"></audio></div>
-    <div class="fmt-txt"><b>{F_POD}</b><p>Two AI voices talk the issue through, or one AI voice reads it.</p><p class="fmt-date">The first 16 seconds</p></div></div>
+  <div class="fmt-card" role="listitem"><div class="fmt-media audio"><img class="wave" src="{UK}/wave.png" width="780" height="352" loading="lazy" alt="The sound wave of the podcast below.">
+    <audio controls preload="metadata" src="{UK}/audio.mp3" aria-label="The Podcast of the sample client update, 2 minutes"></audio></div>
+    <div class="fmt-txt"><b>{F_POD}</b><p>Two AI voices talk the issue through, or one AI voice reads it.</p><p class="fmt-date">The whole sample, 2 minutes</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="{M}issue-infographic.jpg"><img src="{M}issue-infographic.jpg" width="1080" height="1350" loading="lazy" alt="An Infographic of a whole issue: the headline, then one line on what each story means, with its source."></a></div>
-    <div class="fmt-txt"><b>{F_INFO}</b><p>The whole issue on one image.</p></div></div>
+    <div class="fmt-txt"><b>{F_INFO}</b><p>The whole issue on one image.</p><p class="fmt-date">From The VFX Supervisor Daily</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media wide"><video controls preload="none" playsinline poster="{M}issue-explainer-poster.jpg" src="{M}issue-explainer.mp4" width="640" height="360" aria-label="The first 15 seconds of an Explainer video"></video></div>
-    <div class="fmt-txt"><b>{F_EXPL}</b><p>A few narrated minutes, a drawing for each point.</p><p class="fmt-date">The first 15 seconds of 7 minutes</p></div></div>
-  <div class="fmt-card" role="listitem"><div class="fmt-media"><video controls preload="none" playsinline poster="{M}issue-short-poster.jpg" src="{M}issue-short.mp4" width="540" height="960" aria-label="The first 15 seconds of a Reel, a short vertical video"></video></div>
-    <div class="fmt-txt"><b>{F_REEL}</b><p>Captioned vertical video, sized for Instagram Reels, TikTok and YouTube Shorts.</p><p class="fmt-date">The first 15 seconds</p></div></div>
+    <div class="fmt-txt"><b>{F_EXPL}</b><p>A few narrated minutes, a drawing for each point.</p><p class="fmt-date">The first 15 seconds, from The VFX Supervisor Daily</p></div></div>
+  <div class="fmt-card" role="listitem"><div class="fmt-media"><video controls preload="none" playsinline poster="{UK}/video-poster.jpg" src="{UK}/video.mp4" width="1080" height="1920" aria-label="The Reel of the sample client update, 44 seconds"></video></div>
+    <div class="fmt-txt"><b>{F_REEL}</b><p>Captioned vertical video, sized for Instagram Reels, TikTok and YouTube Shorts.</p><p class="fmt-date">The whole sample, 44 seconds</p></div></div>
+  <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="/samples/uk-accounting/#slides"><img src="{UK}/slide-01.webp" width="720" height="900" loading="lazy" alt="The first slide of the sample client update's Carousel."></a></div>
+    <div class="fmt-txt"><b>{F_CAR}</b><p>Slides your followers swipe through.</p><p class="fmt-date">1 of 10 slides</p></div></div>
 </div>
-<p class="fmt-hint">{FORMAT_LADDER} Yours is about your field.</p>'''
+<p class="fmt-hint">{FORMAT_LADDER} Four of these examples come from <a href="/samples/uk-accounting/">a sample client update for an accounting firm</a>, and two from The VFX Supervisor Daily, the newsletter LongLens's founder runs about his own field. Yours is about your field.</p>'''
 
 EDITOR_SHOT = f'''<figure class="shot"><a href="{M}edit-in-place.png"><img src="{M}edit-in-place.png" width="1100" height="770" loading="lazy" alt="The LongLens editor open on a real issue: a bar with Save, Discard and the inbox preview line on top, and every line of the issue below outlined, ready to click and change."></a><figcaption>The real editor, open on a real issue.</figcaption></figure>'''
 
@@ -362,6 +369,9 @@ PROOF = f'''<div class="proof">
 # Sample issues for other kinds of business. Each: (image, alt, what it is, date, link or "").
 # The section renders only when this list has entries, so nothing placeholder is ever published.
 SAMPLES = [
+    ("uk-accounting", "Client Update", "For the clients of a UK accounting firm",
+     "Tax interest rises to 8% on 24 November, and April 2027 changes are closing in",
+     "The dates clients must act on come first."),
     ("dk-accounting", "Client Update", "For the clients of a Copenhagen accounting firm",
      "Corporate tax prepayment deadline, EU parcel fee, work permit scheme for hiring abroad",
      "The dates your clients must act on come first, so the deadline is the first thing they see."),
@@ -387,7 +397,7 @@ def samples_section() -> str:
 <section id="samples">
   <div class="wrap">
     <div class="sec-head">      <h2>Your clients get|what the news means for them,|not a pile of links</h2>
-      <p>Three example businesses, three issues LongLens wrote from real news.</p></div>
+      <p>Four example businesses, four issues LongLens wrote from real news.</p></div>
     <div class="fmt-strip samples" role="list" aria-label="Sample issues for other businesses">{cards}</div>
   </div>
 </section>'''
@@ -468,9 +478,9 @@ HOME = f'''<section class="hero skim-hero">
     <p class="price-line">{HERO_OFFER}</p>
     </div>
     <div class="s5 hero-visual">
-      <a class="hero-mail" href="https://thevfxsupervisor.com/daily/20/">{pic(M + "read-letter.png", 780, 1276, "A real issue of The VFX Supervisor Daily as it arrives by email", ' fetchpriority="high"')}</a>
-      <div class="hero-pod"><b class="kick">{F_POD}</b><img class="wave" src="{M}issue-audio-wave.png" width="780" height="352" alt="">
-        <audio controls preload="metadata" src="{M}issue-audio.m4a" aria-label="The first 16 seconds of the issue's Podcast"></audio></div>
+      <a class="hero-mail" href="/samples/uk-accounting/">{pic(UK + "-top.png", 600, 900, UK_ALT, ' fetchpriority="high"')}</a>
+      <div class="hero-pod"><b class="kick">{F_POD}</b><img class="wave" src="{UK}/wave.png" width="780" height="352" alt="">
+        <audio controls preload="metadata" src="{UK}/audio.mp3" aria-label="The Podcast of the same sample issue, 2 minutes"></audio></div>
     </div>
   </div>
 </section>
@@ -502,12 +512,11 @@ HOME = f'''<section class="hero skim-hero">
 <section>
   <div class="wrap">
     <div class="sec-head">      <h2>For any business|whose clients ask|"what does this mean for me?"</h2>
-      <p>Accountants, law firms, vet practices, consultants, coaches, clubs and associations.</p>
-      <p>{DEFINITION}</p></div>
+      <p>Accountants, law firms, vet practices, consultants, coaches, clubs and associations.</p></div>
     <div class="cards">
-      <div class="card"><h3>Firms</h3><p>A new rule lands, and your clients hear what it means from you first.</p><a class="txtlink" href="/for-accountants/">See one for accountants</a></div>
-      <div class="card"><h3>Consultants and coaches</h3><p>Week after week, people see you know your field.</p></div>
-      <div class="card"><h3>Clubs and associations</h3><p>Something worth opening between events.</p></div>
+      <div class="card"><h3>Firms</h3><p>A new rule lands, and your clients hear what it means from you first.</p><a class="txtlink" href="/samples/uk-law/">Read a law firm's sample</a><a class="txtlink" href="/for-accountants/">See LongLens for accountants</a></div>
+      <div class="card"><h3>Consultants and coaches</h3><p>Week after week, people see you know your field.</p><a class="txtlink" href="/samples/ux-research/">Read a consultant's sample</a></div>
+      <div class="card"><h3>Clubs and associations</h3><p>Something worth opening between events.</p><a class="txtlink" href="/samples/bakery/">Read a bakery owners' sample</a></div>
     </div>
   </div>
 </section>
@@ -592,7 +601,7 @@ FEATURES = f'''<section class="hero">
         <li><strong>In your own inbox first</strong>, with every format on its page in your account.</li>
         <li><strong>In your clients' inboxes</strong> (Business): {CLIENT_LINE} {SEND_SETUP} Or forward it from your own email.</li>
         <li><strong>On the web</strong>: each issue you publish gets a page of its own that anyone can open from a link, with no sign-in.</li>
-        <li><strong>On one web page of all your issues, like a blog</strong> (Business), with every format of each issue. Geoff sets it up with you. <a href="{DAILY}">See an example</a>.</li>
+        <li><strong>On one web page of all your issues, like a blog</strong> (Business), with every format of each issue. We set it up with you. <a href="{DAILY}">See an example</a>.</li>
         <li><strong>In a Slack or Discord channel</strong> (Business): a short post with a link to each issue you publish.</li>
         <li><strong>In a feed reader</strong> (Business): a private RSS link to your published issues.</li>
       </ul></div>
@@ -717,7 +726,7 @@ FEATURES = f'''<section class="hero">
     <div class="sec-head">      <h2>Keeping your clients^up to date,|without costing you hours</h2></div>
     <div class="cards">
       <div class="card"><h3><span class="kick">Instead of</span> <span class="ct">writing it yourself</span></h3><p>No more hours reading the press and writing it up. LongLens finds the news and writes each issue. You spend a few minutes reading it over, and it keeps going in your busiest week.</p></div>
-      <div class="card"><h3><span class="kick">Instead of</span> <span class="ct">a newsletter platform alone</span></h3><p>A platform sends, but you still find the news and write every word. LongLens does the finding and the writing, then sends it for you.</p></div>
+      <div class="card"><h3><span class="kick">Instead of</span> <span class="ct">a newsletter platform alone</span></h3><p>A platform sends, but you still find the news and write every word. LongLens does the finding and the writing and, on Business, sends each issue for you.</p></div>
       <div class="card"><h3><span class="kick">Instead of</span> <span class="ct">a personal AI summary</span></h3><p>No more turning your own summary into something fit for clients. LongLens writes for your readers, under your name, ready to send.</p></div>
       <div class="card"><h3><span class="kick">Instead of</span> <span class="ct">an agency retainer</span></h3><p>An agency bills you every month and still needs your notes before it writes a word. LongLens reads your field itself and writes each issue for you on the days you choose, from ${PRICE_SOLO} a month.</p></div>
     </div>
@@ -742,7 +751,7 @@ FEATURES = f'''<section class="hero">
 # The plan bullets, word for word on the cards and in the comparison table (Geoff 2026-11-08: "i like
 # the pricing table"). The table has no Free week column: the site does not state each row for the
 # free week, so nothing is inferred for it.
-SOLO_ROWS = ("A newsletter every day or every week",
+SOLO_ROWS = ("A new issue every weekday or once a week: you choose",
              f"Every format: {F_EMAIL}, {F_POD}, {F_REEL}, {F_INFO}, {F_CAR}, {F_EXPL}",
              "Your name, logo and colours, never ours",
              "For you alone: nothing is sent to a list, and nothing is posted to a blog or social media")
@@ -761,7 +770,7 @@ BUSINESS_COMING = f"Your {F_POD} in podcast apps; your {F_REEL} and {F_CAR} read
 def plan_table() -> str:
     yes = '<span class="yes" role="img" aria-label="Included"></span>'
     no = '<span class="no"><span aria-hidden="true">-</span><span class="sr-only">Not included</span></span>'
-    rows = [(r, yes, yes) for r in SOLO_ROWS[:2]] + [(EDIT_ROW, yes, yes)] + [(r, yes, yes) for r in SOLO_ROWS[2:]]
+    rows = [(r, yes, yes) for r in SOLO_ROWS[:2]] + [(EDIT_ROW, yes, yes)] + [(r, yes, yes) for r in SOLO_ROWS[2:-1]] + [(SOLO_ROWS[-1], yes, no)]
     rows += [(r, no, yes) for r in BUSINESS_ROWS]
     rows.append((BUSINESS_COMING, no, coming()))
     # data-label: on phones each value carries its plan name (site.css, BREAK S4).
@@ -793,24 +802,24 @@ PRICING = f'''<section class="hero">
         <a class="btn btn-a" href="/contact/">Start with a free week</a></div>
       <div class="plan"><h2>Business</h2>
         <p class="plan-price">{BUSINESS_PRICE} <small>a month +VAT</small></p>
-        <p class="plan-outcome">Your clients hear what changed from you every week, and remember who told them first. {BUSINESS_ENGINE}</p>
+        <p class="plan-outcome">Your clients hear what changed from you, and remember who told them first.</p>
         <ul class="checks">
           <li><strong>Everything in Solo</strong></li>
           {"".join(f"<li>{r}</li>" for r in BUSINESS_ROWS)}
           <li class="plan-coming plain">{coming(BUSINESS_COMING)}</li>
         </ul>
-        <a class="btn btn-b" href="{html.escape(BUSINESS_MAIL)}">Start my free month</a>
-        <p class="plan-outcome" style="font-size:14px;color:var(--dim)">Opens an email to start your free month. We set it up with you, live.</p></div>
+        <a class="btn btn-b" href="{BUSINESS_HREF}">Start my free month</a></div>
     </div>
     <div class="plan-notes"><p>{FORMAT_LADDER}</p>
-    <p>Solo is in US dollars, after the free week. Business is {BUSINESS_TERMS}. Both are paid by invoice. {SEND_SETUP}</p></div>
+    <p>Solo is in US dollars, after the free week. Business is {BUSINESS_TERMS}. Both are paid by invoice. On Business, {SEND_SETUP[0].lower() + SEND_SETUP[1:]}</p></div>
   </div>
 </section>
 
 <hr class="rule">
 <section id="plans">
   <div class="wrap">
-    <div class="sec-head">      <h2>What each plan includes</h2></div>
+    <div class="sec-head">      <h2>What each plan includes</h2>
+      <p>With Business, {BUSINESS_ENGINE[0].lower() + BUSINESS_ENGINE[1:]}</p></div>
     {plan_table()}
   </div>
 </section>
@@ -822,7 +831,7 @@ PRICING = f'''<section class="hero">
       <p>Nothing to install, no password, and nothing owed if you stop.</p></div>
     <ol class="steps three">
       <li><strong>Day one</strong><p>Your first issue arrives in about {FIRST_ISSUE_MINUTES} minutes.</p></li>
-      <li><strong>Every weekday</strong><p>A new issue at 07:00 your time, or the days and time you choose.</p></li>
+      <li><strong>Every weekday</strong><p>A new issue at 07:00 your time. Prefer once a week, or another time? You choose.</p></li>
       <li><strong>Room to try</strong><p>One newsletter, with as many websites as you like, and 25 readers. Every issue ends with a Stop button.</p></li>
     </ol>
   </div>
@@ -872,7 +881,7 @@ HOW = f'''<section class="hero">
       <li><h3>Every story is retold|in plain words, under your name</h3><p>With a line on why it matters to your readers, not pasted from the original.</p></li>
       <li><h3>Any fact is one click|from its original article</h3><p>Every story links to the article it came from, so you and your clients can check any fact.</p></li>
       <li><h3>A website that stops working|or fills with junk|is paused automatically</h3><p>You can see which one, and turn it back on with one tap.</p></li>
-      <li><h3>Every issue|comes to you first</h3><p>Change what you like on the page before you send it. If your issues also go on a web page, you choose: each one goes up on its own, or when you put it up. {CLIENT_LINE}</p></li>
+      <li><h3>Every issue|comes to you first</h3><p>Change what you like on the page before you send it. If your issues also go on a web page, you choose: each one goes up on its own, or when you put it up. On Business, {CLIENT_LINE[0].lower() + CLIENT_LINE[1:]}</p></li>
       <li><h3>The {F_POD}, {F_REEL} and the rest follow</h3><p>{FORMAT_LADDER} The email has a link to each one, and they open on the issue's page.</p></li>
     </ol>
   </div>
@@ -956,7 +965,7 @@ FAQ_ITEMS = [
         ('What does "issue" mean?',
          f"<p>One day's or one week's newsletter: the stories LongLens picked, each with what it means for your readers. {FORMAT_LADDER}</p>"),
         ("Is LongLens only for one kind of business?",
-         "<p>No. LongLens works for any business whose readers need to know what is changing: an accountancy, a vet practice, a law firm, a recruiter, a consultancy, a school or a members' association. Geoff built it first for his own field, visual effects, and that is the example on this site. Yours follows the websites, forums and newsletters of your field.</p>"),
+         "<p>No. LongLens works for any business whose readers need to know what is changing: an accountancy, a vet practice, a law firm, a recruiter, a consultancy, a school or a members' association. The samples on this site are for an accounting firm, a law firm, a vet practice, a bakery owners' community and more. Yours follows the websites, forums and newsletters of your field.</p>"),
         (f"Is the {F_POD} voice AI?",
          f"<p>Yes. Every {F_POD} is spoken by AI voices, never a person: two AI hosts talking the issue through, or one AI voice reading it.</p>"),
         ("What happens when a rule changes after I have written about it?",
@@ -1081,11 +1090,11 @@ var pl=document.querySelector(".plans");if(done&&pl){var e=document.createElemen
 
 FORM_JS = """<script>(function(){var f=document.getElementById("start-form");if(!f||!window.fetch||!window.FormData||!window.URLSearchParams)return;
 f.noValidate=true;var btn=f.querySelector("button[type=submit]"),label=btn.textContent,box=document.getElementById("f-status");
-var fields=[].slice.call(f.querySelectorAll("textarea,input[type=email]"));
-var NEED={concepts:"Please list a few topics you want to follow.",sources:"Please paste at least one website or feed.",email:"Please add your email address."};
+var fields=[].slice.call(f.querySelectorAll("textarea,input[type=email],input[type=text],input[type=checkbox]"));
+var NEED={concepts:"Please list a few topics you want to follow.",sources:"Please paste at least one website or feed.",email:"Please add your email address.",name:"Please add your name.",message:"Please tell us a little about your business.",consent:"Please tick the box so we can reply to you."};
 var OOPS=%s;
 function show(el,m){var p=document.getElementById(el.id+"-err");el.setAttribute("aria-invalid",m?"true":"false");p.textContent=m||"";p.hidden=!m}
-function check(el){var v=el.value.trim();if(el.required&&!v)return NEED[el.name]||"Please fill this in.";
+function check(el){var v=el.type=="checkbox"?(el.checked?"yes":""):el.value.trim();if(el.required&&!v)return NEED[el.name]||"Please fill this in.";
 if(el.type=="email"&&v&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v))return "That email address does not look right. Please check it.";
 if(el.maxLength>0&&el.value.length>el.maxLength)return "Please make this a little shorter.";return ""}
 fields.forEach(function(el){el.addEventListener("input",function(){if(el.getAttribute("aria-invalid")=="true")show(el,check(el))})});
@@ -1096,7 +1105,7 @@ f.addEventListener("submit",function(ev){ev.preventDefault();if(btn.disabled)ret
 fields.forEach(function(el){var m=check(el);show(el,m);if(m&&!first)first=el});if(first){first.focus();return}
 busy(true);fetch(f.action,{method:"POST",body:new URLSearchParams(new FormData(f)),headers:{"Accept":"application/json"}})
 .then(function(r){return r.json().then(function(d){return[r.status,d||{}]},function(){return[r.status,{}]})})
-.then(function(x){var st=x[0],d=x[1];if(d.ok){if(d.next){location.href=d.next;return}busy(false);btn.disabled=true;say(d.message||"Thanks. Your form has reached us.");return}
+.then(function(x){var st=x[0],d=x[1];if(d.ok){var nx=f.getAttribute("data-next")||d.next;if(d.ok&&nx&&(d.next||!d.message)){location.href=nx;return}busy(false);btn.disabled=true;say(d.message||"Thanks. Your form has reached us.");return}
 again();var e=d.errors||{},hit=null;fields.forEach(function(el){if(e[el.name]){show(el,e[el.name]);hit=hit||el}});if(hit){hit.focus();return}
 var rest=Object.keys(e).map(function(k){return e[k]});say(rest.length?rest.join(" "):(st==403||st==413||st==429)&&d.message?d.message:OOPS)})
 .catch(function(){again();say(OOPS)})})})();</script>""" % json.dumps(FORM_OOPS)
@@ -1128,6 +1137,38 @@ def inquiry_form() -> str:
 {FORM_JS}'''
 
 
+def business_form() -> str:
+    """The Business form (24 Dec 2026): the same endpoint, script and bot check as the start form, with the
+    app's message-form fields (name, company, email, message, consent; newsletter/inquiry.py ``validate``).
+    The message starts with the plan's name, because the app has no plan field: that line is how the note to
+    Geoff says it is Business. The app also emails the person a start link; THANKS_BUSINESS says so."""
+    return f'''<form class="contact-card" id="start-form" method="post" action="{INQUIRY_ENDPOINT}" accept-charset="utf-8" data-next="/contact/thanks-business/">
+  <p><label for="f-name">Your name</label><br><input id="f-name" type="text" name="name" required maxlength="200" autocomplete="name" aria-describedby="f-name-err"><span class="ferr" id="f-name-err" role="alert" hidden></span></p>
+  <p><label for="f-company">Your business (optional)</label><br><input id="f-company" type="text" name="company" maxlength="200" autocomplete="organization" aria-describedby="f-company-err"><span class="ferr" id="f-company-err" role="alert" hidden></span></p>
+  <p><label for="f-email">Your email</label><br><input id="f-email" type="email" name="email" required maxlength="320" autocomplete="email" aria-describedby="f-email-err"><span class="ferr" id="f-email-err" role="alert" hidden></span></p>
+  <p><label for="f-message">Your website, and what your clients ask you about</label><br><textarea id="f-message" name="message" rows="5" required maxlength="5000" aria-describedby="f-message-err">Business plan, first month free.
+My website:
+My clients ask about: </textarea><span class="ferr" id="f-message-err" role="alert" hidden></span></p>
+  <p class="tick"><label for="f-consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="f-consent-err"> {INQUIRY_CONSENT}</label><span class="ferr" id="f-consent-err" role="alert" hidden></span></p>
+  <input type="hidden" name="offer" value="brief"><input type="hidden" name="source" value="longlens"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="came_from" value="">
+  <p style="position:absolute;left:-9999px" aria-hidden="true"><label for="f-hp-note">Leave this empty</label><input id="f-hp-note" name="hp_note" tabindex="-1" autocomplete="off" aria-hidden="true"></p>{turnstile_widget()}
+  <button class="btn btn-a" type="submit">Start my free month</button>
+  <p class="form-msg" id="f-status" role="alert" hidden></p>
+  <p class="email-line">Or write to <a href="mailto:{EMAIL}">{EMAIL}</a>. We never add you to a list. Read the <a href="/privacy/">privacy note</a>.</p>
+</form>
+{FORM_JS}'''
+
+
+CONTACT_BUSINESS = f'''<section class="hero">
+  <div class="wrap">
+    <h1 class="long">Your clients hear it|from you first.|Start with a free month.</h1>
+    <p class="lede">Send this short form and we set up LongLens Business with you, live, in your name and look. The first month is free, then {BUSINESS_PRICE} a month +VAT, paid by invoice. Stop whenever you like.</p>
+    {business_form()}
+    <p class="k">Rather read a few issues on your own first? <a href="/contact/">Start a free week</a>: no card, no call.</p>
+  </div>
+</section>'''
+
+
 CONTACT_BODY = inquiry_form() if FORM_LIVE else f'''<div class="contact-card">
   <h2 style="font-size:22px">Email Geoff.|Three lines are enough.</h2>
   <ul>
@@ -1143,8 +1184,9 @@ CONTACT_BODY = inquiry_form() if FORM_LIVE else f'''<div class="contact-card">
 CONTACT = f'''<section class="hero">
   <div class="wrap">
     <h1 class="long">Read a week|of what your clients|would hear|from you, free.</h1>
-    <p class="lede">Name a few websites you trust, list your topics, add your email. In about {FIRST_ISSUE_MINUTES} minutes you read your first issue. {OFFER_LINE}.</p>
+    <p class="lede">Name a few websites you trust, list your topics, add your email. In about {FIRST_ISSUE_MINUTES} minutes you read your first issue. No card and no call.</p>
     {CONTACT_BODY}
+    <p class="k">Ready for LongLens to send to your clients? <a href="{BUSINESS_HREF}">Start your free month of Business</a>, set up with you, live.</p>
   </div>
 </section>
 
@@ -1157,7 +1199,7 @@ CONTACT = f'''<section class="hero">
       <li><h3>Something worth passing on|every weekday morning</h3><p>On weekdays at 07:00 your time, with nothing to press. Every issue ends with a Stop button.</p></li>
       <li><h3>Your first week</h3><p>Change what it covers and when on one page, if you like. You read a week of real issues first, and you decide who else sees them, and when.</p></li>
     </ol>
-    <p class="k">Before you start, read a real one: <a href="{DAILY}">The VFX Supervisor Daily</a>, Geoff's own newsletter about his own field. Yours covers your field, for your readers.</p>
+    <p class="k">Before you start, read one: <a href="/samples/uk-accounting/">a sample issue for an accounting firm's clients</a>. Yours covers your field, for your readers.</p>
   </div>
 </section>'''
 
@@ -1165,7 +1207,8 @@ THANKS = f'''<section class="hero">
   <div class="wrap prose">
     <h1>Thanks.|Check your inbox|for your start link.</h1>
     <p>LongLens has emailed you a one-time link. Click it and answer three short questions. What you wrote on this form is already filled in for what to follow and where to start looking, so you only check it. You pick where and when it arrives. Your first issue arrives on the schedule you pick, and your free week starts there. The link works once, for 24 hours.</p>
-    <p>Already have an account? The email holds your sign-in link instead. Nothing else is sent to you. We never add you to a list.</p>
+    <p>Asked for Business? We also write to you to set up your free month together.</p>
+    <p>Already have an account? The email holds your sign-in link instead. We never add you to a list.</p>
     <p>Before you start, read <a href="{DAILY}">Geoff's own newsletter</a>, or go back to the <a href="/">LongLens home page</a>.</p>
   </div>
 </section>'''
@@ -1176,6 +1219,15 @@ THANKS_FIRST = f'''<section class="hero">
     <p>Your first issue is on its way. The next ones follow on weekdays at 07:00 your time, with nothing to press, and every issue ends with a Stop button.</p>
     <p>We never add you to a list.</p>
     <p>While you wait, read <a href="{DAILY}">Geoff's own newsletter</a>, or go back to the <a href="/">LongLens home page</a>.</p>
+  </div>
+</section>'''
+
+THANKS_BUSINESS = f'''<section class="hero">
+  <div class="wrap prose">
+    <h1>Thanks.|Your free month|starts with us writing to you.</h1>
+    <p>Geoffrey Hancock, who built LongLens, reads your form himself and writes to you to arrange the setup. We design your emails, pages and videos with you, live.</p>
+    <p>You may also get an automatic email from LongLens with a link. The link opens your account, if you want to look around before we talk.</p>
+    <p>While you wait, read <a href="/samples/uk-accounting/">a sample issue for an accounting firm's clients</a>, or go back to the <a href="/">LongLens home page</a>.</p>
   </div>
 </section>'''
 
@@ -1273,18 +1325,18 @@ FA_SAMPLE = ("uk-accounting", "Client Update", "For the clients of an accounting
              "Tax interest rises to 8% on 24 November, and April 2027 changes are closing in",
              "The dates clients must act on come first.")
 FA_SAMPLE_DATE = "Tue 17 Nov 2026"
-FA_CTA = "Get your first client update free"
+FA_CTA = "Start my firm's free month"
 
 # Accountants are offered Business, the content engine, on the same terms as the approved cold mail (Geoff 12 Dec 2026).
-FA_ENGINE = ("Each week, the tax and rule changes that affect your clients become your firm's client newsletter, "
+FA_ENGINE = ("The tax and rule changes that affect your clients become your firm's client newsletter, every weekday or once a week, "
              "plus audio, a short video, slides and social posts, in your firm's name and look, and every story links to its original. We send it to your firm's clients and post each issue to your firm's own web page. Nothing for your team to write, and you read each "
              "issue before it goes out.")
-FA_OFFER = f"Business, the content engine for your firm: {BUSINESS_TERMS}, invoiced."
+FA_OFFER = f"The first month is free, then {BUSINESS_PRICE} a month +VAT, paid by invoice."
 FA_PRICE_QA = ("What does it cost?",
                f"<p>Business, the plan for accounting firms, is {BUSINESS_PRICE} a month +VAT, and the first month is free. "
                f"{FA_ENGINE} We set it up with you, live. Paid by invoice, and you can stop whenever you like. "
-               f"<a href=\"{html.escape(BUSINESS_MAIL)}\">Start your free month</a> or <a href=\"/pricing/\">see what each plan includes</a>.</p>")
-FA_PASS = f"Every update comes to you first. Your first one is with you in about {FIRST_ISSUE_MINUTES} minutes."
+               f"<a href=\"{BUSINESS_HREF}\">Start your free month</a> or <a href=\"/pricing/\">see what each plan includes</a>.</p>")
+FA_PASS = "Every update comes to you first, and you decide what your clients get."
 # Examples only: the value is the sources the accountant trusts. Do not name authorities that are not proven
 # to work as sources (SOURCE-TEST-authorities.md).
 FA_AUTH = "HMRC, the IRS, or your own professional body"
@@ -1307,11 +1359,12 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
     <h1 class="long">Be the accountant|clients hear from first|when the rules change</h1>
     <p class="lede">Tell your clients what a change means before they have to ask. LongLens explains each change in your client newsletter, in plain words, with a link to every original, and you change any line before your clients read a word. {FA_SETUP} Examples: {FA_AUTH}.</p>
     <div class="cta-row">
-      <a class="btn btn-a" href="/contact/">{FA_CTA}</a>
+      <a class="btn btn-a" href="{BUSINESS_HREF}">{FA_CTA}</a>
+      <a class="txtlink" href="/samples/{FA_SAMPLE[0]}/">Read a sample client update</a>
     </div>
-    <p class="price-line">{FA_OFFER} {FA_ENGINE} <a href="{html.escape(BUSINESS_MAIL)}">Start your free month</a> or <a href="/pricing/">see prices</a>.</p>
+    <p class="price-line">{FA_OFFER} {FA_ENGINE}</p>
     <p class="price-line">Every update carries your firm's name and only yours, never ours, and we match the look to your brand when you start.</p>
-    <p class="price-line">{FA_PASS} <a href="/samples/{FA_SAMPLE[0]}/">Read a sample client update</a>.</p>
+    <p class="price-line">{FA_PASS}</p>
     </div>
     <div class="s5 hero-visual"><a class="hero-mail" href="/samples/{FA_SAMPLE[0]}/"><img src="/assets/samples/{FA_SAMPLE[0]}-top.png" width="600" height="900" alt="The top of Client Update, a sample client update for an accounting firm: {html.escape(FA_SAMPLE[3])}"></a></div>
   </div>
@@ -1353,13 +1406,13 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
 <hr class="rule">
 <section>
   <div class="wrap">
-    <div class="sec-head">      <h2>Read a week|of client updates free,|then decide</h2></div>
+    <div class="sec-head">      <h2>A free month^with your own clients,|then decide</h2></div>
     <ul class="list">
-      <li><strong>Send one short form.</strong> The websites you trust, the topics you cover, your email. Your first update arrives in about {FIRST_ISSUE_MINUTES} minutes.</li>
-      <li><strong>Sign in with a link by email.</strong> No password to remember.</li>
-      <li><strong>Read a week of updates</strong> before your clients see any, then keep going or stop.</li>
+      <li><strong>Send one short form.</strong> Your name, your firm, your email, and what your clients ask about.</li>
+      <li><strong>We set it up with you, live.</strong> Your emails, pages and videos are designed with you, so they look like your firm.</li>
+      <li><strong>Read each update first.</strong> You change any line and decide what your clients get.</li>
     </ul>
-    <p class="price-line">Then Business is {BUSINESS_TERMS}, paid by invoice.</p>
+    <p class="price-line">After the free month Business is {BUSINESS_PRICE} a month +VAT, paid by invoice. Stop whenever you like. Rather read a few updates on your own first? <a href="/contact/">Start a free week</a>: no card, no call.</p>
   </div>
 </section>
 
@@ -1371,15 +1424,15 @@ FOR_ACCOUNTANTS = f'''<section class="hero">
   </div>
 </section>
 
-{close_cta("See a week|of client updates, free.",
-           f"Be the first voice your clients hear when the rules change. Name the websites you trust, list your topics, add your email. Your first update arrives in about {FIRST_ISSUE_MINUTES} minutes, and you read a week of updates before your clients see any.",
-           FA_CTA)}'''
+{close_cta("Be the first voice|your clients hear|when the rules change.",
+           "One short form, and we set it up with you, live. The first month is free.",
+           FA_CTA, BUSINESS_HREF)}'''
 
 # slug, short label (breadcrumbs, llms.txt), title, description, body, nav-current, what the page
 # is for (llms.txt). Titles stay under 60 characters and descriptions under 155 (check_output).
 PAGES = [
     ("", "Home", "Clients hear what changed from you first | LongLens",
-     f"Your clients hear what changed in your field from you first, in a client newsletter under your name. {OFFER_LINE}.",
+     f"Your clients hear what changed in your field from you first, in a client newsletter under your name. Free for a week, no card.",
      HOME, "", "what LongLens does, the formats, who it is for, prices"),
     ("features", "Features", "Reach people who never read a newsletter | LongLens",
      f"Reach every client the way they take in news: one client newsletter as {F_EMAIL}, {F_POD}, {F_REEL}, {F_INFO}, {F_CAR} and {F_EXPL}.",
@@ -1399,6 +1452,9 @@ PAGES = [
     ("contact", "Start a free week", "Start your free week of client newsletters | LongLens",
      "Read what your clients would hear from you, free for a week: one short form, and your first issue is with you within minutes.",
      CONTACT, "", "the three-field start form"),
+    ("contact/business", "Start Business", "Start LongLens Business, first month free | LongLens",
+     f"Your clients hear what changed from you first. One short form starts LongLens Business: {BUSINESS_TERMS}, set up with you, live.",
+     CONTACT_BUSINESS, "", f"the form that starts Business: {BUSINESS_TERMS}"),
     ("sign-in", "Sign in", "Sign in | LongLens",
      "Sign in to LongLens with a link by email. No password.", SIGNIN_PAGE, "", "sign in with a link by email, no password"),
     ("privacy", "Privacy", "Privacy | LongLens",
@@ -1502,6 +1558,10 @@ def render_site() -> list[tuple[str, str, Path]]:
                 page("contact/thanks-first-issue", "Thanks | LongLens", "Your first issue is on its way.",
                      THANKS_FIRST, robots="noindex", signin=False),
                 ROOT / "contact" / "thanks-first-issue" / "index.html"))
+    out.append(("contact/thanks-business",
+                page("contact/thanks-business", "Thanks | LongLens", "We write to you to set up your free month.",
+                     THANKS_BUSINESS, robots="noindex"),
+                ROOT / "contact" / "thanks-business" / "index.html"))
     out.append(("contact/thanks-personal",
                 page("contact/thanks-personal", "Thanks | LongLens", "Geoff will reply to you personally.",
                      THANKS_PERSONAL, robots="noindex"),
@@ -1600,7 +1660,7 @@ How owners change it: hit Reply on any issue and write what you want in plain wo
 Prices, paid by invoice. {OFFER_LINE}. Solo is in US dollars and is for the owner alone, with no sending to a list and no automatic posting to a blog or social media. Business is {BUSINESS_TERMS}, and sends to the owner's clients.
 {plans}
 
-How to start: fill in the form at {SITE}/contact/ with the websites or feeds to follow (optional), the topics to follow, and an email address. The first issue arrives by email in about {FIRST_ISSUE_MINUTES} minutes. After that, issues arrive on weekdays at 07:00 local time, or on the days and time the owner picks. Every issue ends with a Stop button.
+How to start: fill in the form at {SITE}/contact/ with the websites or feeds to follow (optional), the topics to follow, and an email address. The first issue arrives by email in about {FIRST_ISSUE_MINUTES} minutes. After that, issues arrive on weekdays at 07:00 local time, or on the days and time the owner picks. Every issue ends with a Stop button. To start Business, fill in the form at {SITE}{BUSINESS_HREF}: we set it up with the owner, live, and the first month is free.
 
 LongLens does not write a business's own company news, and does not run ads or paid subscriptions.
 
@@ -1655,6 +1715,19 @@ def fit_samples() -> None:
             continue
         assert doc.count("</head>") == 1, ("sample page without one </head>", f)
         f.write_text(doc.replace("</head>", SAMPLE_FIT + "\n</head>"), encoding="utf-8")
+
+
+# "Your name and logo on every issue, never ours": the older samples were rendered when the pipeline still put
+# the LongLens mark beside a firm's name (the app stopped doing that for customers). Taken out here, idempotent.
+SAMPLE_MARK = re.compile(r'<img src="[^"]*mark-e1-96\.png"[^>]*>')
+
+
+def unmark_samples() -> None:
+    for f in sorted(ROOT.glob("samples/*/index.html")):
+        doc = f.read_text(encoding="utf-8")
+        clean = SAMPLE_MARK.sub("", doc)
+        if clean != doc:
+            f.write_text(clean, encoding="utf-8")
 
 
 def write_seo() -> None:
@@ -1727,5 +1800,6 @@ if __name__ == "__main__":
     built = write_site(rendered)
     beacon_samples()
     fit_samples()
+    unmark_samples()
     write_preview(built)
     print("built", len(PAGES) + 1, "pages and preview.html")

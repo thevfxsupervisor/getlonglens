@@ -12,10 +12,10 @@ How owners change it: hit Reply on any issue and write what you want in plain wo
 
 Prices, paid by invoice. Free for a week, then from $19 a month. Solo is in US dollars and is for the owner alone, with no sending to a list and no automatic posting to a blog or social media. Business is £99 a month +VAT, first month free, and sends to the owner's clients.
 - Free week: $0. A week of real issues, no card. One newsletter, as many websites as you like, up to 25 readers.
-- Solo: $19 a month. A newsletter every day or every week. Every format: Email, Podcast, Reel, Infographic, Carousel, Explainer video. Your name, logo and colours, never ours. For you alone: nothing is sent to a list, and nothing is posted to a blog or social media.
-- Business: £99 a month. The content engine, plus VAT, first month free. Each week, what changed in your field becomes your client newsletter, plus audio, a short video, slides and social posts, in your name and look, and every story links to its original. We send it to your clients and post each issue to your own web page. Nothing for your team to write, and you read each issue before it goes out. Everything in Solo. Sent to your clients for you, with a one-click opt-out. Set up live, side by side with us: your emails, pages and videos designed with you, so they look like your firm. All your issues on one web page, like a blog. Each issue posted to your Slack or Discord channel, and an RSS feed.
+- Solo: $19 a month. A new issue every weekday or once a week: you choose. Every format: Email, Podcast, Reel, Infographic, Carousel, Explainer video. Your name, logo and colours, never ours. For you alone: nothing is sent to a list, and nothing is posted to a blog or social media.
+- Business: £99 a month. The content engine, plus VAT, first month free. What changed in your field becomes your client newsletter, every weekday or once a week, plus audio, a short video, slides and social posts, in your name and look, and every story links to its original. We send it to your clients and post each issue to your own web page. Nothing for your team to write, and you read each issue before it goes out. Everything in Solo. Sent to your clients for you, with a one-click opt-out. Set up live, side by side with us: your emails, pages and videos designed with you, so they look like your firm. All your issues on one web page, like a blog. Each issue posted to your Slack or Discord channel, and an RSS feed.
 
-How to start: fill in the form at https://getlonglens.com/contact/ with the websites or feeds to follow (optional), the topics to follow, and an email address. The first issue arrives by email in about 5 minutes. After that, issues arrive on weekdays at 07:00 local time, or on the days and time the owner picks. Every issue ends with a Stop button.
+How to start: fill in the form at https://getlonglens.com/contact/ with the websites or feeds to follow (optional), the topics to follow, and an email address. The first issue arrives by email in about 5 minutes. After that, issues arrive on weekdays at 07:00 local time, or on the days and time the owner picks. Every issue ends with a Stop button. To start Business, fill in the form at https://getlonglens.com/contact/business/: we set it up with the owner, live, and the first month is free.
 
 LongLens does not write a business's own company news, and does not run ads or paid subscriptions.
 
@@ -30,6 +30,7 @@ LongLens was built by Geoffrey Hancock, a visual effects supervisor and VES Awar
 - [FAQ](https://getlonglens.com/faq/): answers on control, client details, formats, price and ownership
 - [For accountants](https://getlonglens.com/for-accountants/): LongLens as a client newsletter for accounting firms
 - [Start a free week](https://getlonglens.com/contact/): the three-field start form
+- [Start Business](https://getlonglens.com/contact/business/): the form that starts Business: £99 a month +VAT, first month free
 
 ## Examples
 

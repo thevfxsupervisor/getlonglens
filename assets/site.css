@@ -197,7 +197,8 @@ section{padding:clamp(64px,4.5vw + 46px,96px) 0}
   .hero-mail{height:300px}
   .hero-pod{right:12px;bottom:0;width:240px}
 }
-@media(max-width:600px){.hero-visual{padding-bottom:76px}.hero-mail{height:240px}.hero-pod{width:220px;padding:12px 14px;right:8px}}
+@media(max-width:600px){.hero-visual{padding-bottom:76px}.hero-mail{height:240px}/* wide enough for Safari to show the time and the bar, not only a play button */
+  .hero-pod{width:auto;left:8px;right:8px;padding:12px 14px}}
 
 /* the wave picture was drawn on the dark background: on the light palette, flip it to match */
 .wave{filter:invert(1) hue-rotate(180deg)}
@@ -228,17 +229,20 @@ section{padding:clamp(64px,4.5vw + 46px,96px) 0}
   .fmt-card{flex:none}
   .fmt-media{height:280px}
 }
-/* sample issues: three media cards; compact rows on phones */
+/* the front page shows all six formats: two rows of three */
+@media(min-width:960px){.fmt-strip.six{grid-template-columns:repeat(3,minmax(0,1fr))}.fmt-strip.six .fmt-media{height:340px}}
+/* sample issues: four media cards; compact rows on phones */
 .fmt-strip.samples{display:grid;gap:12px;margin:0;padding:0;overflow:visible}
 .fmt-strip.samples .fmt-card{flex:none;display:grid;grid-template-columns:112px 1fr}
 .fmt-strip.samples .fmt-media{height:100%;min-height:140px}
 .fmt-strip.samples .fmt-txt{padding:14px 16px}
 @media(min-width:760px){
-  .fmt-strip.samples{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .fmt-strip.samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .fmt-strip.samples .fmt-card{display:flex}
   .fmt-strip.samples .fmt-media{height:340px}
   .fmt-strip.samples .fmt-txt{padding:18px 20px 22px}
 }
+@media(min-width:1100px){.fmt-strip.samples{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .fmt-strip.one{display:block;margin:0;padding:0;overflow:visible;max-width:420px}
 .fmt-strip.one .fmt-media{height:420px}
 
@@ -355,7 +359,7 @@ section{padding:clamp(64px,4.5vw + 46px,96px) 0}
 .plan .btn{width:100%}
 .plan-notes{display:flex;gap:8px 32px;justify-content:center;flex-wrap:wrap;margin-top:32px;text-align:center}
 .plan-notes p{font-size:14px;color:var(--dim);margin:0}
-@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.plan{grid-template-rows:auto auto 72px 1fr auto}}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.plan{grid-template-rows:auto auto minmax(72px,auto) 1fr auto}}
 @media(max-width:899px){
   .plan{padding:22px;grid-template-columns:1fr auto;grid-template-rows:none;align-items:baseline}
   .plan{column-gap:16px}
@@ -365,6 +369,12 @@ section{padding:clamp(64px,4.5vw + 46px,96px) 0}
   .plan>*:not(h2):not(.plan-price){grid-column:1 / -1}
   .plan-notes{justify-content:flex-start;text-align:left}
   .plans+.lc-note{text-align:left}
+}
+/* narrow phones: the price goes under the plan's name, or "Business" breaks in two beside "£99 a month +VAT" */
+@media(max-width:430px){
+  .plan{grid-template-columns:1fr}
+  .plan h2{overflow-wrap:normal}
+  .plan-price{grid-row:2;text-align:left;margin-top:8px}
 }
 
 /* compare the plans (SPEC 4.3.3) */
@@ -413,7 +423,8 @@ section{padding:clamp(64px,4.5vw + 46px,96px) 0}
 .contact-card input:not([type=checkbox]),.contact-card textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--txt);font:inherit;font-size:16px}
 .contact-card textarea{min-height:140px;resize:vertical}
 .contact-card input:focus,.contact-card textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-.contact-card input[type=checkbox]{margin-right:8px;accent-color:var(--accent)}
+.contact-card input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--accent)}
+.contact-card .tick label{font-family:var(--sans);font-size:15px;line-height:1.5}
 
 /* closing call to action (SPEC 3) */
 .close .wrap>div{border:1px solid var(--line);border-radius:20px;padding:72px 64px;background:var(--card-a);display:grid;gap:32px}
