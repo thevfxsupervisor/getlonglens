@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://getlonglens.com"
-APP = "https://newsletter-edge.thevfxsupervisor.workers.dev"
+APP = "https://app.getlonglens.com"
 SIGNIN = APP + "/login"
 APP_PRIVACY = APP + "/privacy"
 DAILY = "https://thevfxsupervisor.com/daily/"
@@ -832,7 +832,7 @@ PRICING = f'''<section class="hero">
     <ol class="steps three">
       <li><strong>Day one</strong><p>Your first issue arrives in about {FIRST_ISSUE_MINUTES} minutes.</p></li>
       <li><strong>Every weekday</strong><p>A new issue at 07:00 your time. Prefer once a week, or another time? You choose.</p></li>
-      <li><strong>Room to try</strong><p>One newsletter, with as many websites as you like, and 25 readers. Every issue ends with a Stop button.</p></li>
+      <li><strong>Room to try</strong><p>One newsletter, with as many websites as you like, sent to you. Every issue ends with a Stop button.</p></li>
     </ol>
   </div>
 </section>
@@ -989,7 +989,7 @@ FAQ_ITEMS = [
         ("What does LongLens cost?",
          f"<p>Solo is ${PRICE_SOLO} a month in US dollars, after a free week with no card. Solo is for you alone: every format to read, listen to, watch and flip through, with nothing sent to a list and nothing posted to a blog or social media. Business, the content engine, is {BUSINESS_TERMS}: {BUSINESS_ENGINE[0].lower() + BUSINESS_ENGINE[1:]} For an accounting firm, Business is the plan we recommend, because it sends to your clients and posts for you. Both are paid by invoice. <a href=\"/pricing/\">See what each plan includes</a>.</p>"),
         ("Is there a limit during the free week?",
-         "<p>Yes: one newsletter, with as many websites as you like and up to 25 readers on your list.</p>"),
+         "<p>Yes: one newsletter, with as many websites as you like, sent to you alone. Sending it to your clients is part of Business, and its first month is free.</p>"),
         ("Who owns what LongLens writes?",
          "<p>You do. Every issue, every website you chose, every lesson you taught LongLens.</p>"),
         ("Who is behind LongLens?",
@@ -1112,7 +1112,8 @@ var rest=Object.keys(e).map(function(k){return e[k]});say(rest.length?rest.join(
 
 
 def inquiry_form() -> str:
-    """The start form, three fields (Geoff 2026-11-06: "just paste sources and list concepts and
+    """The start form. ``readers`` and ``firm_site`` (25 Dec 2026) need the app's paying-route
+    version live first. Before that: three fields (Geoff 2026-11-06: "just paste sources and list concepts and
     give your email. that starts it"). The app fills setup with the answers and asks the rest
     (who reads it, the name competition) on the next page.
     The hidden honeypot is ``hp_note`` (2026-11-08), not ``website``: autofill and AI agents fill
@@ -1123,6 +1124,10 @@ def inquiry_form() -> str:
     return f'''<form class="contact-card" id="start-form" method="post" action="{INQUIRY_ENDPOINT}" accept-charset="utf-8">
   <p><label for="f-sources">{sources_label}: paste websites or feeds, one per line</label><br><textarea id="f-sources" name="sources" rows="4" maxlength="4000"{required} aria-describedby="f-sources-err" placeholder="https://www.accountingtoday.com&#10;https://www.journalofaccountancy.com"></textarea><span class="ferr" id="f-sources-err" role="alert" hidden></span></p>
   <p><label for="f-concepts">Topics to follow</label><br><textarea id="f-concepts" name="concepts" rows="4" required maxlength="4000" aria-describedby="f-concepts-err" placeholder="New tax and payroll rules for small businesses, and what my clients should do before each deadline."></textarea><span class="ferr" id="f-concepts-err" role="alert" hidden></span></p>
+  <fieldset class="who"><legend>Who will read it?</legend>
+    <label><input type="radio" name="readers" value="clients" checked> My clients or customers</label>
+    <label><input type="radio" name="readers" value="me"> Just me or my team</label></fieldset>
+  <p><label for="f-firm-site">Your own website (optional)</label><br><input id="f-firm-site" type="text" inputmode="url" name="firm_site" maxlength="200" autocomplete="url" placeholder="yourfirm.com" aria-describedby="f-firm-site-err"><span class="ferr" id="f-firm-site-err" role="alert" hidden></span></p>
   <p><label for="f-email">Your email</label><br><input id="f-email" type="email" name="email" required maxlength="320" autocomplete="email" aria-describedby="f-email-err"><span class="ferr" id="f-email-err" role="alert" hidden></span></p>
   <input type="hidden" name="offer" value="brief"><input type="hidden" name="source" value="longlens"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="came_from" value="">
   <input type="hidden" name="tz" id="f-tz" value="">
@@ -1475,7 +1480,7 @@ PAGES = [
 # --------------------------------------------------------------------------------------------
 
 PLANS = (
-    ("Free week", PRICE_FREE, CURRENCY, "A week of real issues, no card. One newsletter, as many websites as you like, up to 25 readers."),
+    ("Free week", PRICE_FREE, CURRENCY, "A week of real issues, no card. One newsletter, as many websites as you like, sent to you."),
     ("Solo", PRICE_SOLO, CURRENCY, ". ".join(SOLO_ROWS) + "."),
     ("Business", PRICE_BUSINESS, BUSINESS_CURRENCY, "The content engine, plus VAT, first month free. " + BUSINESS_ENGINE
      + " Everything in Solo. " + ". ".join(BUSINESS_ROWS) + "."),

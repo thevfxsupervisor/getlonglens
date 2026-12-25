@@ -420,10 +420,11 @@ section{padding:clamp(64px,4.5vw + 46px,96px) 0}
 .contact-card p+p{margin-top:16px}
 .email-line{margin-top:14px;font-family:var(--mono);font-size:13.5px;word-break:break-word}
 .contact-card label{font-family:var(--mono);font-size:13px;color:var(--dim)}
-.contact-card input:not([type=checkbox]),.contact-card textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--txt);font:inherit;font-size:16px}
+.contact-card input:not([type=checkbox]):not([type=radio]),.contact-card textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--txt);font:inherit;font-size:16px}
 .contact-card textarea{min-height:140px;resize:vertical}
 .contact-card input:focus,.contact-card textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .contact-card input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--accent)}
+.contact-card .who{border:0;margin:16px 0 0;padding:0}.contact-card .who legend{font-family:var(--mono);font-size:13px;color:var(--dim);padding:0;margin-bottom:4px}.contact-card .who label{display:block;font-family:inherit;font-size:16px;color:var(--txt);padding:7px 0}.contact-card input[type=radio]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--accent)}.contact-card .who+p{margin-top:16px}
 .contact-card .tick label{font-family:var(--sans);font-size:15px;line-height:1.5}
 
 /* closing call to action (SPEC 3) */
