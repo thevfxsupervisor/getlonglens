@@ -347,8 +347,8 @@ FORMAT_STRIP = f'''<div class="fmt-strip six" role="list" aria-label="The six fo
   <div class="fmt-card" role="listitem"><div class="fmt-media audio"><img class="wave" src="{UK}/wave.png" width="780" height="352" loading="lazy" alt="The sound wave of the podcast below.">
     <audio controls preload="metadata" src="{UK}/audio.mp3" aria-label="The Podcast of the sample client update, 2 minutes"></audio></div>
     <div class="fmt-txt"><b>{F_POD}</b><p>Two AI voices talk the issue through, or one AI voice reads it.</p><p class="fmt-date">The whole sample, 2 minutes</p></div></div>
-  <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="{M}issue-infographic.jpg"><img src="{M}issue-infographic.jpg" width="1080" height="1350" loading="lazy" alt="An Infographic of a whole issue: the headline, then one line on what each story means, with its source."></a></div>
-    <div class="fmt-txt"><b>{F_INFO}</b><p>The whole issue on one image.</p><p class="fmt-date">From The VFX Supervisor Daily</p></div></div>
+  <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="{UK}/infographic.png"><img src="{UK}/infographic.png" width="1080" height="1350" loading="lazy" alt="The Infographic of the sample client update: the headline, then one line on what each of the main stories means, with its source."></a></div>
+    <div class="fmt-txt"><b>{F_INFO}</b><p>The main stories on one image.</p><p class="fmt-date">4 of 8 stories</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media wide"><video controls preload="none" playsinline poster="{M}issue-explainer-poster.jpg" src="{M}issue-explainer.mp4" width="640" height="360" aria-label="The first 15 seconds of an Explainer video"></video></div>
     <div class="fmt-txt"><b>{F_EXPL}</b><p>A few narrated minutes, a drawing for each point.</p><p class="fmt-date">The first 15 seconds, from The VFX Supervisor Daily</p></div></div>
   <div class="fmt-card" role="listitem"><div class="fmt-media"><video controls preload="none" playsinline poster="{UK}/video-poster.jpg" src="{UK}/video.mp4" width="1080" height="1920" aria-label="The Reel of the sample client update, 44 seconds"></video></div>
@@ -356,7 +356,7 @@ FORMAT_STRIP = f'''<div class="fmt-strip six" role="list" aria-label="The six fo
   <div class="fmt-card" role="listitem"><div class="fmt-media"><a href="/samples/uk-accounting/#slides"><img src="{UK}/slide-01.webp" width="720" height="900" loading="lazy" alt="The first slide of the sample client update's Carousel."></a></div>
     <div class="fmt-txt"><b>{F_CAR}</b><p>Slides your followers swipe through.</p><p class="fmt-date">1 of 10 slides</p></div></div>
 </div>
-<p class="fmt-hint">{FORMAT_LADDER} Four of these examples come from <a href="/samples/uk-accounting/">a sample client update for an accounting firm</a>, and two from The VFX Supervisor Daily, the newsletter LongLens's founder runs about his own field. Yours is about your field.</p>'''
+<p class="fmt-hint">{FORMAT_LADDER} Five of these examples come from <a href="/samples/uk-accounting/">a sample client update for an accounting firm</a>, and one from The VFX Supervisor Daily, the newsletter LongLens's founder runs about his own field. Yours is about your field.</p>'''
 
 EDITOR_SHOT = f'''<figure class="shot"><a href="{M}edit-in-place.png"><img src="{M}edit-in-place.png" width="1100" height="770" loading="lazy" alt="The LongLens editor open on a real issue: a bar with Save, Discard and the inbox preview line on top, and every line of the issue below outlined, ready to click and change."></a><figcaption>The real editor, open on a real issue.</figcaption></figure>'''
 
