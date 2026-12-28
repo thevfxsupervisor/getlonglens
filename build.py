@@ -1732,6 +1732,27 @@ def unmark_samples() -> None:
             f.write_text(clean, encoding="utf-8")
 
 
+# A sample ended on "8 links checked, 0 dead." with only "Back to LongLens" at the top, so a reader who liked it had
+# nothing to press (checked at phone size 28 Dec 2026). The next step uses the front page's own words. Added once.
+SAMPLE_NEXT = (
+    '<div id="gll-next" style="background:#131619;color:#e8eef3;font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif;'
+    'padding:32px 20px 36px;text-align:center">'
+    '<p style="margin:0 auto 18px;max-width:30em">That was a sample, made by LongLens. Name a few websites you trust and '
+    'your topics, and in about 5 minutes you read your own first issue. No card and no call.</p>'
+    '<a href="/contact/" style="display:inline-block;background:#0568c8;color:#fff;font-weight:700;text-decoration:none;'
+    'padding:14px 22px;border-radius:10px">See what your clients would hear from you, free</a>'
+    '<p style="margin:16px 0 0"><a href="/pricing/" style="color:#6fb7ff">See prices</a></p></div>')
+
+
+def next_step_samples() -> None:
+    for f in sorted(ROOT.glob("samples/*/index.html")):
+        doc = f.read_text(encoding="utf-8")
+        if 'id="gll-next"' in doc:
+            continue
+        assert doc.count("</body>") == 1, ("sample page without one </body>", f)
+        f.write_text(doc.replace("</body>", SAMPLE_NEXT + "\n</body>"), encoding="utf-8")
+
+
 def write_seo() -> None:
     urls = "".join(f"  <url><loc>{SITE}{'/' if s == '' else '/' + s + '/'}</loc></url>\n" for s, *_ in PAGES)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1803,5 +1824,6 @@ if __name__ == "__main__":
     beacon_samples()
     fit_samples()
     unmark_samples()
+    next_step_samples()
     write_preview(built)
     print("built", len(PAGES) + 1, "pages and preview.html")
