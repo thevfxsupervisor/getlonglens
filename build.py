@@ -413,7 +413,7 @@ COMING_PLACES = ("Your Podcast in podcast apps",
                  "A block on your website", "Telegram")
 
 # The home headline's two rotating words: the audience and the verb. The H1's TEXT is always one
-# plain sentence, "When something changes in your field, your clients hear what it means from you first.": the first word of each group is a real,
+# plain sentence, "Be the one your clients hear first when something changes.": the first word of each group is a real,
 # visually hidden text node (.rot-txt). The words you SEE are drawn by CSS from data-w
 # (site.css .rot>span[data-w]::before) on aria-hidden spans with no text, so neither innerText,
 # textContent, the accessibility tree nor a rendering crawler ever reads the rotation (BREAK S3,
@@ -421,7 +421,7 @@ COMING_PLACES = ("Your Podcast in podcast apps",
 # data-words the same way: absolutely placed and invisible until shown, so adding them moves nothing. Reduced motion still swaps the words, as a plain fade with no movement.
 # Each box is the width of the word showing, so a short word leaves no gap; site.css caps the font
 # so the longest pair still fits one line and the headline never changes its line count.
-# Every pair makes a complete, true sentence: "When something changes in your field, your ___ ___ what it means from you first."
+# Every pair makes a complete, true sentence: "Be the one your ___ ___ first when something changes."
 ROT = ("clients", "prospects", "members", "customers", "readers")
 ROT_VERBS = ("hear", "read", "watch")
 
@@ -469,7 +469,7 @@ ROT_JS = """<script>
 HOME = f'''<section class="hero skim-hero">
   <div class="wrap split">
     <div class="s7">
-    <h1 class="rot-h1"><span class="ph">When something changes in your field,</span> <span class="ph">your {rot_group(ROT)} {rot_group(ROT_VERBS, "rot rot-v")}</span> <span class="ph">what it means from you first.</span></h1>
+    <h1 class="rot-h1"><span class="ph">Be the one</span> <span class="ph">your {rot_group(ROT)} {rot_group(ROT_VERBS, "rot rot-v")}</span> <span class="ph">first when something changes.</span></h1>
     <p class="lede">LongLens finds what changed in your field on the days you choose and tells your clients what it means for them, in a newsletter from you. You read it first, in two minutes, and change any line. Nothing for you to write, and every story links to its original.</p>
     <div class="cta-row">
       <a class="btn btn-a" href="/contact/">{CTA_TEXT}</a>
@@ -564,7 +564,7 @@ ICONS = {
 
 FEATURES = f'''<section class="hero">
   <div class="wrap">
-    <h1 class="long">Your readers learn|what changed in your field|from you,|in the form^they will take in.</h1>
+    <h1 class="long">Reach every client:|the ones who read,|the ones who listen|and the ones who only watch.</h1>
     <div class="ledes2">
       <p class="lede">Reach the people who never read a newsletter: a {F_POD} for the drive in, a {F_REEL} for their phone, and the {F_EMAIL} for everyone else.</p>
       <p>{AI_LINE}</p>
