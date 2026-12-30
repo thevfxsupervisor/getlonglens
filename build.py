@@ -684,7 +684,7 @@ FEATURES = f'''<section class="hero">
     <div class="feat">
       <div class="txt">
         <h2>Built from the websites,|forums and videos|your field already trusts</h2>
-        <p class="lead2">Every issue covers what is new on the websites, forums, YouTube channels and topics your field follows. Name them when you start, or add one any time: reply to your issue email with its link.</p>
+        <p class="lead2">Every issue covers what is new on the websites, forums and topics your field follows. Name them when you start, or add one any time: reply to your issue email with its link.</p>
         <ul class="checks grid2">
           <li><strong>Forward the newsletters you never open</strong>, or save a page from your phone or browser. What matters lands in your next issue under "You sent".</li>
           <li><strong>One tap to turn a website off</strong>, one more to turn it back on. LongLens never adds a website you turned off back by itself.</li>
