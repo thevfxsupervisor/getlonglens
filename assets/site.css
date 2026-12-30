@@ -50,6 +50,8 @@ h2.sub,.feat h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);line-height:1.12}
 h3{font-size:clamp(1.1875rem,1.1rem + .3vw,1.375rem);line-height:1.25;letter-spacing:-.01em}
 .lede{margin-top:24px;font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);line-height:1.5;color:var(--dim);max-width:56ch;text-wrap:pretty}
 .k{margin-top:20px;color:var(--dim);max-width:62ch;text-wrap:pretty}
+.k.roads{margin-bottom:24px}
+.k.roads strong{color:var(--txt)}
 .tiny{font-size:14px;color:var(--mute);margin-top:12px}
 .fine{margin-top:14px;font-size:14px;line-height:1.5;color:var(--dim)}
 .price-line{margin-top:16px;font-size:15px;color:var(--mute);max-width:52ch}

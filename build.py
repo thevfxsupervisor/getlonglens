@@ -788,7 +788,7 @@ PRICING = f'''<section class="hero">
     <div class="plans">
       <div class="plan"><h2>Free week</h2>
         <p class="plan-price">${PRICE_FREE}</p>
-        <p class="plan-outcome">Judge a week of real issues. You decide who else sees them, and when.</p>
+        <p class="plan-outcome">Judge a week of real issues. Only you get them.</p>
         <ul class="checks">
           <li>Every format: {F_EMAIL}, {F_POD}, {F_REEL}, {F_INFO}, {F_CAR}, {F_EXPL}</li>
           <li>{EDIT_ROW}</li>
@@ -832,13 +832,13 @@ PRICING = f'''<section class="hero">
     <ol class="steps three">
       <li><strong>Day one</strong><p>Your first issue arrives in about {FIRST_ISSUE_MINUTES} minutes.</p></li>
       <li><strong>Every weekday</strong><p>A new issue at 07:00 your time. Prefer once a week, or another time? You choose.</p></li>
-      <li><strong>Room to try</strong><p>One newsletter, with as many websites as you like, and 25 readers. Every issue ends with a Stop button.</p></li>
+      <li><strong>Room to try</strong><p>One newsletter, with as many websites as you like. Every issue ends with a Stop button.</p></li>
     </ol>
   </div>
 </section>
 
 {close_cta("Be the first|your clients hear from,|starting this week.",
-           "One short form, then a week of real issues to judge. You decide who else sees them, and when.")}'''
+           "One short form, then a week of real issues to judge. Only you get them.")}'''
 
 # --------------------------------------------------------------------------------------------
 # How it works
@@ -903,7 +903,7 @@ HOW = f'''<section class="hero">
 </section>
 
 {close_cta("Be the first|your clients hear from,|starting this week.",
-           "You read a week of real issues first, and you decide who else sees them, and when.")}'''
+           "You read a week of real issues first, and only you get them.")}'''
 
 # --------------------------------------------------------------------------------------------
 # FAQ
@@ -932,7 +932,7 @@ FAQ_ITEMS = [
     ("Getting started", [
         ("What is LongLens?", f"<p>{DEFINITION}</p>"),
         ("How soon can my clients start hearing from me?",
-         f"<p>Your first issue is with you in about {FIRST_ISSUE_MINUTES} minutes, written from the websites and topics you gave. You read a week of real issues first, and you decide who else sees them, and when. Then, on Business, {CLIENT_LINE[0].lower() + CLIENT_LINE[1:]} {SEND_SETUP} Solo is for you alone: it sends nothing to your clients.</p>"),
+         f"<p>Your first issue is with you in about {FIRST_ISSUE_MINUTES} minutes, written from the websites and topics you gave. You read a week of real issues first, and only you get them. Then, on Business, {CLIENT_LINE[0].lower() + CLIENT_LINE[1:]} {SEND_SETUP} Solo is for you alone: it sends nothing to your clients.</p>"),
         ("Can I sign up on my own?",
          f"<p>Yes, from the form. <a href=\"/contact/\">Start your free week</a>. Your first issue arrives by email in about {FIRST_ISSUE_MINUTES} minutes. On a very busy day you get a start link instead: click it and answer three short questions.</p>"),
         ("How do I sign in?",
@@ -989,7 +989,7 @@ FAQ_ITEMS = [
         ("What does LongLens cost?",
          f"<p>Solo is ${PRICE_SOLO} a month in US dollars, after a free week with no card. Solo is for you alone: every format to read, listen to, watch and flip through, with nothing sent to a list and nothing posted to a blog or social media. Business, the content engine, is {BUSINESS_TERMS}: {BUSINESS_ENGINE[0].lower() + BUSINESS_ENGINE[1:]} For an accounting firm, Business is the plan we recommend, because it sends to your clients and posts for you. Both are paid by invoice. <a href=\"/pricing/\">See what each plan includes</a>.</p>"),
         ("Is there a limit during the free week?",
-         "<p>Yes: one newsletter, with as many websites as you like and up to 25 readers on your list.</p>"),
+         "<p>Yes: one newsletter, with as many websites as you like, and only you get it. Sending to your clients starts with Business, and its first month is free.</p>"),
         ("Who owns what LongLens writes?",
          "<p>You do. Every issue, every website you chose, every lesson you taught LongLens.</p>"),
         ("Who is behind LongLens?",
@@ -1121,7 +1121,7 @@ def inquiry_form() -> str:
     sources_label = "Websites to follow" + ("" if SOURCES_REQUIRED else " (optional)")
     required = " required" if SOURCES_REQUIRED else ""
     return f'''<form class="contact-card" id="start-form" method="post" action="{INQUIRY_ENDPOINT}" accept-charset="utf-8">
-  <p><label for="f-sources">{sources_label}: paste websites or feeds, one per line</label><br><textarea id="f-sources" name="sources" rows="4" maxlength="4000"{required} aria-describedby="f-sources-err" placeholder="https://www.accountingtoday.com&#10;https://www.journalofaccountancy.com"></textarea><span class="ferr" id="f-sources-err" role="alert" hidden></span></p>
+  <p><label for="f-sources">{sources_label}: paste websites or feeds, one per line</label><br><textarea id="f-sources" name="sources" rows="4" maxlength="4000"{required} aria-describedby="f-sources-err" placeholder="https://www.gov.uk/hmrc&#10;https://www.accountingweb.co.uk"></textarea><span class="ferr" id="f-sources-err" role="alert" hidden></span></p>
   <p><label for="f-concepts">Topics to follow</label><br><textarea id="f-concepts" name="concepts" rows="4" required maxlength="4000" aria-describedby="f-concepts-err" placeholder="New tax and payroll rules for small businesses, and what my clients should do before each deadline."></textarea><span class="ferr" id="f-concepts-err" role="alert" hidden></span></p>
   <p><label for="f-email">Your email</label><br><input id="f-email" type="email" name="email" required maxlength="320" autocomplete="email" aria-describedby="f-email-err"><span class="ferr" id="f-email-err" role="alert" hidden></span></p>
   <input type="hidden" name="offer" value="brief"><input type="hidden" name="source" value="longlens"><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="came_from" value="">
@@ -1163,6 +1163,7 @@ CONTACT_BUSINESS = f'''<section class="hero">
   <div class="wrap">
     <h1 class="long">Your clients hear it|from you first.|Start with a free month.</h1>
     <p class="lede">Send this short form and we set up LongLens Business with you, live, in your name and look. The first month is free, then {BUSINESS_PRICE} a month +VAT, paid by invoice. Stop whenever you like.</p>
+    <p class="k roads"><strong>It starts with one short call.</strong> Geoffrey Hancock, who built LongLens, reads your form himself and writes to you to find a time that suits you.</p>
     {business_form()}
     <p class="k">Rather read a few issues on your own first? <a href="/contact/">Start a free week</a>: no card, no call.</p>
   </div>
@@ -1185,8 +1186,8 @@ CONTACT = f'''<section class="hero">
   <div class="wrap">
     <h1 class="long">Read a week|of what your clients|would hear|from you, free.</h1>
     <p class="lede">Name a few websites you trust, list your topics, add your email. In about {FIRST_ISSUE_MINUTES} minutes you read your first issue. No card and no call.</p>
+    <p class="k roads"><strong>Ready to reach your clients?</strong> In the free week, only you get the issues. <a href="{BUSINESS_HREF}">Start a free month of Business</a> and LongLens sends them to your clients too.</p>
     {CONTACT_BODY}
-    <p class="k">Ready for LongLens to send to your clients? <a href="{BUSINESS_HREF}">Start your free month of Business</a>, set up with you, live.</p>
   </div>
 </section>
 
@@ -1197,7 +1198,7 @@ CONTACT = f'''<section class="hero">
     <ol class="steps three">
       <li><h3>Your first issue is with you|in about {FIRST_ISSUE_MINUTES} minutes</h3><p>Written from the websites and topics you just gave.</p></li>
       <li><h3>Something worth passing on|every weekday morning</h3><p>On weekdays at 07:00 your time, with nothing to press. Every issue ends with a Stop button.</p></li>
-      <li><h3>Your first week</h3><p>Change what it covers and when on one page, if you like. You read a week of real issues first, and you decide who else sees them, and when.</p></li>
+      <li><h3>Your first week</h3><p>Change what it covers and when on one page, if you like. You read a week of real issues first, and only you get them.</p></li>
     </ol>
     <p class="k">Before you start, read one: <a href="/samples/uk-accounting/">a sample issue for an accounting firm's clients</a>. Yours covers your field, for your readers.</p>
   </div>
@@ -1475,7 +1476,7 @@ PAGES = [
 # --------------------------------------------------------------------------------------------
 
 PLANS = (
-    ("Free week", PRICE_FREE, CURRENCY, "A week of real issues, no card. One newsletter, as many websites as you like, up to 25 readers."),
+    ("Free week", PRICE_FREE, CURRENCY, "A week of real issues, no card. One newsletter, as many websites as you like, for you alone."),
     ("Solo", PRICE_SOLO, CURRENCY, ". ".join(SOLO_ROWS) + "."),
     ("Business", PRICE_BUSINESS, BUSINESS_CURRENCY, "The content engine, plus VAT, first month free. " + BUSINESS_ENGINE
      + " Everything in Solo. " + ". ".join(BUSINESS_ROWS) + "."),
