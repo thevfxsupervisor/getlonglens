@@ -498,13 +498,8 @@ HOME = f'''<section class="hero skim-hero">
 <section>
   <div class="wrap split every-line">
     <div class="sec-head el-head">      <h2>Every line|sounds like you</h2>
-      <p>Click any line and type. Or hit Reply on the issue in your inbox, write "more on the new rules", and LongLens covers more of them from the next issue.</p></div>
+      <p>Click any line and type. Or hit Reply on the issue in your inbox, write "more on the new rules", and LongLens covers more of them from the next issue. Your name and logo are on every issue, never ours.</p></div>
     <div class="el-fig">{EDITOR_SHOT}</div>
-    <ol class="nrows el-rows">
-      <li><strong>Your name only</strong>Your name and logo on every issue, never ours, in a look we match to your brand when you start.</li>
-      <li><strong>Your words on top</strong>The headline, the opening and the line people see in their inbox.</li>
-      <li><strong>Facts that point home</strong>Every story links to where it came from.</li>
-    </ol>
   </div>
 </section>
 
